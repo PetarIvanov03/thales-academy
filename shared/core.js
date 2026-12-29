@@ -39,11 +39,13 @@ export function choose(klass) {
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const SLIDE = 'cubic-bezier(0.32, 0.72, 0.24, 1)'
+const OUT = 130 // ms for the old to leave
 /** @type {WeakMap<Element, () => void>} */
 const moving = new WeakMap()
 
 /**
- * Changes what is inside an element softly: the old fades out, the new fades in and the height glides.
+ * Changes what is inside an element softly: first the old fades out, then the new fades in, and the height glides meanwhile.
+ * Never both at once: two texts on top of each other look like a mistake.
  * Written with the Web Animations API, because the CSS way (interpolate-size) is not in every browser yet.
  * @param {HTMLElement} el @param {() => void} change
  */
@@ -52,7 +54,8 @@ export function morph(el, change) {
   if (still.matches || !from || !el.childElementCount) return change()
   moving.get(el)?.()
   const ghost = /** @type {HTMLElement} */ (el.cloneNode(true))
-  for (const node of [ghost, ...ghost.querySelectorAll('*')]) for (const name of ['id', 'name', 'for', 'aria-live', 'role']) node.removeAttribute(name)
+  for (const node of [ghost, ...ghost.querySelectorAll('*')]) for (const name of ['name', 'for', 'aria-live', 'role']) node.removeAttribute(name)
+  // The ids stay, because CSS may hang on them. The copy stands after the original, so getElementById still finds the original.
   ghost.setAttribute('aria-hidden', 'true')
   ghost.inert = true
   ghost.classList.add('ghost')
@@ -62,8 +65,8 @@ export function morph(el, change) {
   el.after(ghost)
   el.style.overflow = 'clip'
   const size = el.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 420, easing: SLIDE })
-  const all = [size, ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }),
-    ...[...el.children].map(child => child.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 380, delay: 60, easing: SLIDE, fill: 'backwards' }))]
+  const all = [size, ghost.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 420, easing: SLIDE }), ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT, easing: 'ease-in', fill: 'forwards' }),
+    ...[...el.children].map(child => child.animate([{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 420 - OUT, delay: OUT, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }))]
   const end = () => { for (const one of all) one.cancel(); ghost.remove(); el.style.overflow = ''; moving.delete(el) }
   moving.set(el, end)
   size.onfinish = end
@@ -106,7 +109,7 @@ function resultHtml(klass) {
   const exam = countdown(klass)
   const days = exam ? `<p class="result-exam">${plural(exam.days, 'ден', 'дни')} до ${exam.short} на ${data.longDate(exam.date)}</p>` : ''
   if (!groups.length) {
-    return `<p class="result-lead"><b>За ${klass}. клас още няма група.</b> Сформираме я при поне двама ученици. Индивидуален урок има и сега, от 25 €.</p>${days}
+    return `<p class="result-lead"><b>За ${klass}. клас още няма група.</b> Сформираме я при поне двама ученици. Индивидуален урок има и сега, от 25\u00a0€.</p>${days}
       <p class="result-act"><a class="btn" href="#zapis">Заяви интерес за ${klass}. клас</a></p>`
   }
   return `<ul class="hits">${groups.map(group => `<li>
@@ -153,7 +156,7 @@ const blocks = {
       const { rows, total } = data.familyMonth(n)
       const names = ['Първо дете', 'Второ дете', 'Трето дете']
       sum.innerHTML = `<table><caption class="sr">Месечна такса</caption><tbody>${rows.map((row, i) =>
-        `<tr><th scope="row">${names[i]}</th><td>${row.off ? `−${row.off}%` : '4 × 20 €'}</td><td>${euro(row.cents)}</td></tr>`).join('')}</tbody>
+        `<tr><th scope="row">${names[i]}</th><td>${row.off ? `−${row.off}%` : '4 × 20\u00a0€'}</td><td>${euro(row.cents)}</td></tr>`).join('')}</tbody>
         <tfoot><tr><th scope="row" colspan="2">Общо на месец</th><td>${euro(total)}</td></tr></tfoot></table>`
     }
     el.addEventListener('change', event => morph(sum, () => draw(Number(/** @type {HTMLInputElement} */ (event.target).value))))

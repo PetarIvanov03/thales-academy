@@ -9,7 +9,7 @@ const weeks = /** @type {HTMLElement} */ (document.getElementById('weeks'))
 const monthName = new Intl.DateTimeFormat('bg-BG', { month: 'long', timeZone: 'UTC' })
 const today = sofiaDay(new Date())
 
-which.innerHTML = `<fieldset><legend>Кой изпит чакаш?</legend><div>${EXAMS.map(exam => `<label><input type="radio" name="exam" value="${exam.klass}"><span>${exam.klass}.\u00a0клас</span></label>`).join('')}</div></fieldset>`
+which.innerHTML = `<fieldset><legend>Кой изпит чакаш?</legend><div>${EXAMS.map(exam => `<label><input type="radio" name="exam" value="${exam.klass}"><span>${exam.klass}. клас</span></label>`).join('')}</div></fieldset>`
 which.addEventListener('change', event => choose(Number(/** @type {HTMLInputElement} */ (event.target).value)))
 
 /** @param {number} klass */

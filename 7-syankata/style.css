@@ -1,15 +1,17 @@
-/* Сянката: the picture is the lesson. A pastel day, and a white page under it. */
+/* Сянката: the picture is the lesson. A pastel day, and a white page under it.
+   Widths in %, not vw: vw counts the scrollbar too and then the title stands beside the logo. */
 :root { --high: 0.3; --font: Commissioner, system-ui, sans-serif; accent-color: var(--accent); }
 .scene { position: relative; display: flex; flex-direction: column; height: 740px; background: linear-gradient(180deg, #cfe4fb, #dcebfb 40%, color-mix(in oklab, #fde6c8, #eaf4fe calc(var(--high) * 100%)) 84%); }
-.say { padding: 20px max(var(--edge), (100vw - var(--wide)) / 2 + var(--edge)) 0; position: relative; z-index: 1; }
+.say { padding: 20px max(var(--edge), (100% - var(--wide)) / 2 + var(--edge)) 0; position: relative; z-index: 1; }
 h1 { font-size: clamp(1.875rem, 8.200vw, 3.250rem); font-weight: 650; letter-spacing: -0.02em; max-width: 15ch; }
 .say p { margin-top: 10px; max-width: 38ch; }
 #picture { flex: 1; min-height: 0; width: 100%; margin-top: -40px; }
 .sand { fill: #f6e3c4; }
 .lit { fill: #f3d49b; } .dim { fill: #dcb277; }
-.shadow { fill: rgb(120 84 40 / 0.28); }
-.ray { stroke: #b98a45; stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
-.sun { fill: #fbd878; } .halo { fill: rgb(251 216 120 / 0.35); }
+.shadow { fill: #c9a878; }
+.ray { stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+.ray-stop { stop-color: #b98a45; }
+.sun { fill: #fbd878; } .halo { fill: url(#glow); } .glow-stop { stop-color: #fff0b8; }
 .stick { stroke: #7a5a33; stroke-width: 4; stroke-linecap: round; }
 .rule { stroke: #5b4226; stroke-width: 1.5; fill: none; }
 #picture text { font-size: 14px; font-weight: 650; text-anchor: middle; fill: #3d2b16; }
@@ -27,7 +29,7 @@ h1 { font-size: clamp(1.875rem, 8.200vw, 3.250rem); font-weight: 650; letter-spa
 @media (min-width: 768px) { #picture { margin-top: 0; } .answer { padding: 28px; } .scene { height: 820px; } }
 @media (min-width: 1024px) {
   .scene { height: 600px; }
-  .measure { position: absolute; margin: 0; right: max(var(--edge), (100vw - var(--wide)) / 2 + var(--edge)); top: 28px; width: 360px; padding: 18px 22px; transform: none; }
+  .measure { position: absolute; margin: 0; right: max(var(--edge), (100% - var(--wide)) / 2 + var(--edge)); top: 28px; width: 360px; padding: 18px 22px; transform: none; }
   #picture { margin-top: -120px; }
   .hero { padding-top: 28px; }
 }

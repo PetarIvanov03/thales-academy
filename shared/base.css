@@ -36,12 +36,16 @@
   body {
     background: var(--surface-0); color: var(--text); font-family: var(--font); font-size: 1rem; line-height: 1.5;
     font-variant-numeric: tabular-nums; padding-bottom: calc(76px + env(safe-area-inset-bottom)); overflow-wrap: break-word;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   }
+  /* Only what people fill in or need to copy can be selected: fields, the phone, the e-mail and the address. */
+  input, textarea, select, .contact a { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
   h1, h2, h3 { font-family: var(--font-head, var(--font)); line-height: 1.15; text-wrap: balance; }
   h1 { font-size: 2.25rem; }
   h2 { font-size: 1.625rem; }
   h3 { font-size: 1.0625rem; }
   :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; border-radius: 4px; }
+  input[type='range']:focus-visible { outline-offset: -5px; border-radius: 12px; }
   [hidden] { display: none !important; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   [id] { scroll-margin-top: 76px; }
@@ -61,25 +65,26 @@
     display: flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 8px; font: 500 0.8125rem/1.2 system-ui, sans-serif;
     background: var(--surface-2); color: var(--text);
   }
-  .strip span { flex: 1; text-align: center; }
-  .strip a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding-inline: 8px; color: var(--accent-text); text-decoration: none; }
+  .strip span { flex: 1; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+  .strip a { flex: none; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding-inline: 8px; color: var(--accent-text); text-decoration: none; }
   .strip a:not(:first-child) { font-size: 1.5rem; }
   .strip a:first-child { text-decoration: underline; text-underline-offset: 3px; }
 
   .picker legend, .seg legend { font-weight: 650; margin-bottom: 12px; padding: 0; }
-  .picker-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px 4px; }
+  .picker-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 4px; }
   @media (max-width: 359px) { .picker-row { grid-template-columns: repeat(4, 1fr); } }
   @media (min-width: 400px) { .picker-row { gap: 8px; } }
   .picker label, .seg label { position: relative; display: grid; cursor: pointer; }
   .picker input, .seg input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .picker span { display: grid; place-items: center; min-height: 48px; border-radius: var(--radius-control); background: var(--surface-2); font-weight: 650; transition: background-color 250ms, color 250ms, transform 160ms; }
-  .picker input:checked + span { background: var(--accent); color: var(--on-accent); }
+  .picker span { display: grid; place-items: center; min-height: 48px; border-radius: var(--radius-control); background: var(--surface-2); font-weight: 650; transition: background-color 150ms, color 0s, transform 160ms; }
+  /* The letters turn white only when the blue is already under them, or the number is gone for a moment. */
+  .picker input:checked + span { background: var(--accent); color: var(--on-accent); transition: background-color 150ms, color 0s 60ms, transform 160ms; }
   .picker input:focus-visible + span, .seg input:focus-visible + span { outline: 3px solid var(--accent-text); outline-offset: 2px; }
   .picker input:active + span { transform: scale(0.94); }
   @media (hover: hover) { .picker label:hover input:not(:checked) + span { background: var(--surface-3); } }
 
   .hits { display: grid; gap: 12px; }
-  .hits li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: baseline; }
+  .hits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; align-items: baseline; }
   .hit-when { font-weight: 650; font-size: 1.125rem; }
   .hit-kind { grid-row: 2; color: var(--text-2); }
   .hit-price { text-align: right; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
@@ -90,22 +95,22 @@
 
   .day h3 { margin-bottom: 8px; }
   .day ol { display: grid; gap: 8px; }
-  .slot { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; width: 100%; min-height: 56px; padding: 10px 14px; background: var(--surface-1); border-radius: var(--radius-control); align-items: center; transition: transform 160ms ease-out, background-color 350ms, box-shadow 350ms; }
+  .slot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; width: 100%; min-height: 56px; padding: 10px 14px; background: var(--surface-1); border-radius: var(--radius-control); align-items: center; transition: transform 160ms ease-out, background-color 350ms, box-shadow 350ms; }
   .slot-time { font-size: 0.875rem; color: var(--text-2); }
   .slot-name { font-weight: 650; }
   .slot-price { grid-row: 1 / span 2; grid-column: 2; font-weight: 650; text-align: right; }
   .slot-price span { font-weight: 400; font-size: 0.875rem; color: var(--text-2); }
   .slot.is-mine { background: var(--accent-soft); }
 
-  .seg div { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; background: var(--surface-2); border-radius: var(--radius-control); }
+  .seg div { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; background: var(--surface-2); border-radius: var(--radius-control); }
   .seg div::before { /* the marker slides under the chosen one */
     content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--n, 3)); border-radius: calc(var(--radius-control) - 3px);
     background: var(--accent); transform: translateX(calc(100% * var(--i, 0))); transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .seg div:has(label:nth-child(2):last-child) { --n: 2; } .seg div:has(label:nth-child(4):last-child) { --n: 4; }
   .seg div:has(label:nth-child(2) input:checked) { --i: 1; } .seg div:has(label:nth-child(3) input:checked) { --i: 2; } .seg div:has(label:nth-child(4) input:checked) { --i: 3; }
-  .seg label span { display: grid; place-items: center; min-height: 44px; padding-inline: 8px; border-radius: calc(var(--radius-control) - 3px); font-weight: 600; text-align: center; transition: color 250ms; }
-  .seg input:checked + span { color: var(--on-accent); }
+  .seg label span { display: grid; place-items: center; min-height: 44px; padding-inline: 8px; border-radius: calc(var(--radius-control) - 3px); font-weight: 600; text-align: center; position: relative; transition: color 0s; }
+  .seg input:checked + span { color: var(--on-accent); transition: color 0s 110ms; }
   .sum { margin-top: 12px; }
   .sum th { text-align: left; font-weight: 400; }
   .sum td { text-align: right; white-space: nowrap; padding-left: 12px; }
@@ -125,7 +130,7 @@
   .terms dt { color: var(--text-2); }
   .terms dd { text-align: right; font-weight: 600; }
 
-  .reviews { display: grid; gap: 24px; }
+  .reviews { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .reviews blockquote { text-wrap: pretty; }
   .reviews figcaption { margin-top: 8px; color: var(--text-2); font-size: 0.9375rem; }
 
@@ -146,12 +151,12 @@
   .problem-say { min-height: 3em; margin-top: 12px; color: var(--text-2); }
   .problem-say b { color: var(--text); }
 
-  .contact a { display: grid; min-height: 56px; align-content: center; padding-block: 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .contact a { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 56px; align-content: center; padding-block: 8px; text-decoration: none; border-bottom: 1px solid var(--line); }
   .contact li:last-child a { border-bottom: 0; }
   .contact span { font-size: 0.875rem; color: var(--text-2); }
   .contact b { font-weight: 650; overflow-wrap: anywhere; }
 
-  .form { display: grid; gap: 16px; }
+  .form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .field { display: grid; gap: 6px; }
   .field label { font-weight: 600; }
   .field input, .field select { width: 100%; min-height: 48px; padding: 10px 14px; font-size: 1rem; color: var(--text); background: var(--surface-1); border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: border-color 250ms, box-shadow 250ms; }
@@ -188,15 +193,16 @@
 
   /* The page: the same width, the same distance and the same head for every part. */
   .top-in, .hero, [data-block='info'], .foot { max-width: var(--wide); margin-inline: auto; padding-inline: var(--edge); }
+  .hero > *, .pair > *, .trio > *, .sched > *, .steps li > *, .contact a > *, .field > * { min-width: 0; }
   .top-in { display: flex; align-items: center; gap: 8px; min-height: 60px; }
   .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-right: auto; font-weight: 700; text-decoration: none; }
   .mark { width: 28px; height: 36px; background: var(--accent); mask: url('../img/thales-head.webp') center / contain no-repeat; }
   .top nav, .top .btn { display: none; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; padding-block: 32px 8px; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); /* one column when letters are set large */ gap: 20px 16px; padding-block: 32px 8px; }
   .facts li { display: grid; align-content: start; gap: 2px; }
   .facts b { font-size: 1.0625rem; line-height: 1.25; }
   .facts span { color: var(--text-2); font-size: 0.9375rem; line-height: 1.4; }
-  .jump { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; margin: 16px calc(var(--edge) * -1) 0; padding: 4px 8px; background: rgb(255 255 255 / 0.94); border-bottom: 1px solid var(--line); }
+  .jump { position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between; overflow-x: auto; scrollbar-width: none; margin: 16px calc(var(--edge) * -1) 0; padding: 4px 8px; background: rgb(255 255 255 / 0.94); border-bottom: 1px solid var(--line); }
   .jump a, .top nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 10px; border-radius: 12px; font-weight: 600; font-size: 0.9375rem; text-decoration: none; transition: background-color 300ms, color 300ms; }
   .jump a[aria-current], .top nav a[aria-current] { background: var(--accent-soft); color: var(--accent-text); }
   .part { padding-top: 44px; transition: opacity 600ms, translate 600ms var(--slide); }
@@ -218,17 +224,26 @@
   .steps span { color: var(--text-2); }
   .reviews figure { padding: 20px; background: var(--surface-2); border-radius: var(--radius); }
   .reviews { gap: 16px; }
+  /* Letters set very large on a phone: the price goes under the name instead of pushing the page sideways.
+     rem inside a container query follows the size of the letters. The narrowest phone with normal letters has 18rem. */
+  [data-block='info'], .hero [data-block='result'] { container-type: inline-size; }
+  @container (max-width: 14rem) {
+    .slot, .prices li, .exams li, .hits li { grid-template-columns: minmax(0, 1fr); }
+    .slot > *, .prices li > *, .exams li > *, .hits li > * { grid-area: auto; text-align: left; justify-self: start; }
+    .terms > div { display: block; } .terms dd { text-align: left; }
+    .sum tr { display: grid; grid-template-columns: 1fr 1fr; } .sum tr > * { padding-inline: 0; } .sum tr > th { grid-column: 1 / -1; border: 0; padding-bottom: 0; }
+  }
   .foot { margin-top: 48px; padding-block: 20px 28px; color: var(--text-2); font-size: 0.9375rem; }
 
   @media (min-width: 768px) {
-    .facts { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 24px; }
     .part { padding-top: 64px; }
     .part h2 { font-size: 1.875rem; }
     .card { padding: 28px; }
     .pair { grid-template-columns: 1fr 1fr; gap: 20px; }
     .sched { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .day { padding: 20px; } .day + .day { margin: 0; }
-    .reviews { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   }
   @media (min-width: 1024px) {
     :root { --edge: 24px; }
