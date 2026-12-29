@@ -7,71 +7,24 @@
 <title>Спокойно · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2c2a86">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1b52">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="../shared/core.js"></script>
 </head>
 <body>
-<div class="field-bg" aria-hidden="true"></div>
-<header class="top">
-  <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a>
-  <nav aria-label="Страница"><a href="#grafik">График</a><a href="#ceni">Цени</a><a href="#nas">За нас</a><a href="#zapis">Запис</a></nav>
-</header>
+<header class="top" data-block="top"></header>
 <main>
   <section class="hero">
-    <div class="hero-text">
-      <h1>Математика, спокойно и&nbsp;ясно</h1>
-      <p>Малки групи до 6 ученици и индивидуални уроци, на бул. „Витоша“&nbsp;104 и онлайн.</p>
-    </div>
-    <div class="panel answer">
-      <div data-block="picker"></div>
-      <div data-block="result"></div>
-    </div>
+    <div class="say"><h1>Математика, спокойно и&nbsp;ясно</h1><p>Малки групи до 6 ученици и индивидуални уроци, на бул. „Витоша“&nbsp;104 и онлайн.</p></div>
+    <div class="answer"><div data-block="picker"></div><div data-block="result"></div></div>
   </section>
-
-  <section class="people" id="nas">
-    <img src="../img/team.webp" width="458" height="285" alt="Тримата преподаватели в Академия Талес">
-    <div>
-      <h2>Преподаваме ние тримата</h2>
-      <p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. Работим така, че ученикът да разбира, а не да запомня решения.</p>
-      <div data-block="reviews"></div>
-    </div>
-  </section>
-
-  <section class="panel wide" id="grafik">
-    <h2>Кога са групите</h2>
-    <div data-block="schedule"></div>
-  </section>
-
-  <section class="panel" id="ceni">
-    <h2>Колко струва</h2>
-    <div data-block="prices"></div>
-  </section>
-
-  <section class="panel">
-    <h2>За семейството</h2>
-    <div data-block="family"></div>
-    <div data-block="terms"></div>
-  </section>
-
-  <section class="panel" id="vaprosi">
-    <h2>Въпроси</h2>
-    <div data-block="faq"></div>
-  </section>
-
-  <section class="panel" id="zapis">
-    <h2>Да се чуем</h2>
-    <div data-block="form"></div>
-    <div data-block="contact"></div>
-  </section>
+  <div data-block="info"></div>
 </main>
-<footer><div data-block="theme"></div></footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>

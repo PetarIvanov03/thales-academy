@@ -7,12 +7,10 @@
 <title>Дъската · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ebee">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17191c">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/caveat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/ibm-plex-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
@@ -20,25 +18,19 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a><nav aria-label="Страница"><a href="#grafik">График</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
+<header class="top" data-block="top"></header>
 <main>
-  <section class="board" aria-label="Намери група">
-    <h1>Да намерим твоята група</h1>
-    <div class="write" id="solution"></div>
-    <div class="ask" id="ask"></div>
-    <div class="tray" aria-hidden="true"><i></i><i></i><i></i></div>
+  <section class="hero">
+    <div class="board" role="group" aria-label="Намери група">
+      <h1>Да намерим твоята група</h1>
+      <div class="write" id="solution"></div>
+      <div class="ask" id="ask"></div>
+      <div class="tray" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
   </section>
-  <section class="card" id="grafik"><h2>График</h2><div data-block="schedule"></div></section>
-  <section class="card" id="ceni"><h2>Цени</h2><div data-block="prices"></div></section>
-  <section class="card"><h2>Повече от едно дете</h2><div data-block="family"></div></section>
-  <figure class="room"><img src="../img/room.webp" width="1200" height="900" loading="lazy" alt="Учебната стая: на бялата дъска пише „Овладей математиката с увереност в Академия Талес“"><figcaption>Истинската дъска е на бул. „Витоша“&nbsp;104.</figcaption></figure>
-  <section class="card us"><img src="../img/team.webp" width="458" height="285" loading="lazy" alt="Тримата преподаватели в Академия Талес"><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. До шестима ученици в група.</p></section>
-  <section class="card"><h2>Отзиви</h2><div data-block="reviews"></div></section>
-  <section class="card"><h2>Дните до изпита</h2><div data-block="exams"></div></section>
-  <section class="card"><h2>Въпроси</h2><div data-block="faq"></div></section>
-  <section class="card" id="zapis"><h2>Запис</h2><div data-block="form"></div><div data-block="contact"></div></section>
+  <div data-block="info"></div>
 </main>
-<footer><div data-block="theme"></div></footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>

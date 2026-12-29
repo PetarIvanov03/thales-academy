@@ -7,11 +7,9 @@
 <title>Сянката · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2f6d9e">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a1226">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/commissioner-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
@@ -19,29 +17,20 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
+<header class="top" data-block="top"></header>
 <main>
-<section class="scene" id="scene">
-  <header class="top"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a><nav aria-label="Страница"><a href="#grupi">Групи</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
-  <div class="say"><h1>Талес измерил пирамидата по сянката&nbsp;ѝ</h1><p>Голямото става лесно, щом видиш малкия триъгълник до него. Така учим и ние.</p></div>
-  <svg id="picture" role="img" aria-label="Пирамида и пръчка хвърлят сянка под един и същ ъгъл"></svg>
-  <div class="glass measure">
-    <label for="sun">Премести слънцето</label><input id="sun" type="range" min="40" max="68" step="0.5" value="48">
-    <p id="numbers"></p>
-  </div>
-</section>
-<div class="rest">
-  <section class="glass" id="grupi"><div data-block="picker"></div><div data-block="result"></div></section>
-  <section class="glass" ><h2>Събота и неделя</h2><div data-block="schedule"></div></section>
-  <section class="glass" id="ceni"><h2>Цени</h2><div data-block="prices"></div></section>
-  <section class="glass"><h2>За повече деца</h2><div data-block="family"></div></section>
-  <section class="glass"><h2>Дните до изпита</h2><div data-block="exams"></div></section>
-  <section class="glass us"><img src="../img/team.webp" width="458" height="285" loading="lazy" alt="Тримата преподаватели в Академия Талес"><h2>Нашите трима</h2><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. До шестима ученици в група.</p></section>
-  <section class="glass"><h2>Отзиви</h2><div data-block="reviews"></div></section>
-  <section class="glass"><h2>Въпроси</h2><div data-block="faq"></div></section>
-  <section class="glass" id="zapis"><h2>Запис</h2><div data-block="form"></div><div data-block="contact"></div></section>
-</div>
+  <section class="scene" id="scene">
+    <div class="say"><h1>Талес измерил пирамидата по сянката&nbsp;ѝ</h1><p>Голямото става лесно, щом видиш малкия триъгълник до него. Така учим и ние.</p></div>
+    <svg id="picture" role="img" aria-label="Пирамида и пръчка хвърлят сянка под един и същ ъгъл"></svg>
+    <div class="measure">
+      <label for="sun">Премести слънцето</label><input id="sun" type="range" min="40" max="68" step="0.5" value="48">
+      <p id="numbers"></p>
+    </div>
+  </section>
+  <section class="hero"><div class="answer"><div data-block="picker"></div><div data-block="result"></div></div></section>
+  <div data-block="info"></div>
 </main>
-<footer><div class="glass" data-block="theme"></div></footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>

@@ -1,6 +1,6 @@
-# Thales Academy: ten design ideas
+# Thales Academy: design ideas
 
-Ten clickable designs for the site of a school of mathematics in Sofia, shown to its owner so that they can choose one.
+Seven clickable designs for the site of a school of mathematics in Sofia, shown to its owner so that they can choose one.
 Priorities: true facts about the school, easy on a phone, easy to compare.
 
 These are proposals. The official site is thalesacademy.bg and is not in this repo.
@@ -22,16 +22,18 @@ The rest is in the `nomos` plugin. Its `rules` skill says which other one is for
 
 - GitHub Pages, plain HTML, CSS and JS modules. No build, no packages, no third-party scripts, no backend.
 - `shared/data.js` holds every fact about the school and the calculations. A price, hour or date is changed only there.
-- `shared/core.js` fills the elements with `data-block="…"`. All designs have the same functions, only the order and the look differ.
+- `shared/core.js` fills the elements with `data-block="…"`. Only the first screen of a design is its own. Under it is the block
+  `info`, the same parts in the same order everywhere.
+- What changes inside an element goes through `morph()`, a question through `fold()`. Never `innerHTML` alone, it jumps.
+- Light only, white and pastel blue, by choice: `docs/decisions.md`.
 - Each design is a folder with `index.html` and `style.css`, and `app.js` only when it has something of its own.
 - `shared/base.css` is in CSS layers. The CSS of a design is outside them on purpose, so it always wins.
-- `shared/theme.js` is not a module: it runs in the head so that the theme does not flash.
 - The form sends nothing and says so. Every page has `noindex`, so that search engines do not mix it with the real site.
 - Paths are relative, because the address has the name of the repo in it.
 
 ## Data
 
-Only two keys in `localStorage`, on the visitor's device: `thales.theme` and `thales.klass`. The prefix is needed, because all sites
+Only one key in `localStorage`, on the visitor's device: `thales.klass`. The prefix is needed, because all sites
 under one `github.io` address share their storage.
 
 ## Checks
@@ -42,4 +44,4 @@ Main path to try by hand: choose a class, see day, hour and price for a month, o
 
 ## Breaking changes in this app
 
-The folder names of the designs (links to them are sent around) and the two keys above.
+The folder names of the designs (links to them are sent around) and the key above.

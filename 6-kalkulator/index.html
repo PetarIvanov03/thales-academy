@@ -7,11 +7,9 @@
 <title>Калкулатор · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4e6ea">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1d22">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
@@ -19,24 +17,18 @@
 <script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a><nav aria-label="Страница"><a href="#grafik">График</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
+<header class="top" data-block="top"></header>
 <main>
   <section class="hero">
-    <div class="hero-text"><h1>Натисни класа, ние&nbsp;ще сметнем</h1><p>Ден, час и цена на месец. С „+&nbsp;дете“ влиза и отстъпката.</p></div>
+    <div class="say"><h1>Натисни класа, ние&nbsp;ще сметнем</h1><p>Ден, час и цена на месец. С „+&nbsp;дете“ влиза и отстъпката.</p></div>
     <div class="device">
       <div class="screen" id="screen" aria-live="polite"></div>
       <div class="keys" id="keys" role="group" aria-label="Клавиши"></div>
     </div>
   </section>
-  <section class="soft" id="grafik"><h2>График</h2><div data-block="schedule"></div></section>
-  <section class="soft" id="ceni"><h2>Цени за едно занятие</h2><div data-block="prices"></div></section>
-  <section class="soft"><h2>Дните до изпита</h2><div data-block="exams"></div></section>
-  <section class="soft us"><img src="../img/team.webp" width="458" height="285" loading="lazy" alt="Тримата преподаватели в Академия Талес"><div><h2>Хората зад дъската</h2><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. До шестима ученици в група.</p></div></section>
-  <section class="soft"><h2>Отзиви</h2><div data-block="reviews"></div></section>
-  <section class="soft"><h2>Въпроси</h2><div data-block="faq"></div></section>
-  <section class="soft" id="zapis"><h2>Запис</h2><div class="two"><div data-block="form"></div><div data-block="contact"></div></div></section>
+  <div data-block="info"></div>
 </main>
-<footer><div data-block="theme"></div></footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>

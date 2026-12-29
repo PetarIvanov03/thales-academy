@@ -1,6 +1,6 @@
 // @ts-check
 // Days to the exam as one number, and every weekend until then as a dot in its month.
-import { choose, countdown, onClass } from '../shared/core.js'
+import { choose, countdown, morph, onClass } from '../shared/core.js'
 import { EXAMS, groupsFor, longDate, plural, sofiaDay } from '../shared/data.js'
 
 const which = /** @type {HTMLElement} */ (document.getElementById('which'))
@@ -12,7 +12,8 @@ const today = sofiaDay(new Date())
 which.innerHTML = `<fieldset><legend>Кой изпит чакаш?</legend><div>${EXAMS.map(exam => `<label><input type="radio" name="exam" value="${exam.klass}"><span>${exam.klass}.\u00a0клас</span></label>`).join('')}</div></fieldset>`
 which.addEventListener('change', event => choose(Number(/** @type {HTMLInputElement} */ (event.target).value)))
 
-onClass(klass => {
+/** @param {number} klass */
+function draw(klass) {
   const shown = EXAMS.some(exam => exam.klass === klass) ? klass : 7
   for (const input of which.querySelectorAll('input')) input.checked = Number(input.value) === shown
   const left = countdown(shown)
@@ -30,4 +31,11 @@ onClass(klass => {
   const total = [...months.values()].reduce((a, b) => a + b, 0)
   weeks.innerHTML = `<p>Дотогава има <b>${plural(total, 'уикенд', 'уикенда')}</b>, без да вадим ваканциите. Всяка точка е едно занятие.</p>
     <ul class="months">${[...months].filter(([, n]) => n).map(([month, n]) => `<li><span>${month}</span><i role="img" aria-label="${plural(n, 'занятие', 'занятия')}">${'<b></b>'.repeat(n)}</i></li>`).join('')}</ul>`
+}
+let last = 0
+onClass(klass => {
+  const shown = EXAMS.some(exam => exam.klass === klass) ? klass : 7
+  if (shown === last) return
+  last = shown
+  morph(count, () => morph(weeks, () => draw(klass)))
 })

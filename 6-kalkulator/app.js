@@ -1,6 +1,6 @@
 // @ts-check
 // The calculator: a number is the class of the last child, "+ дете" adds a child, C starts again.
-import { choose, chosenClass, openCourse, when } from '../shared/core.js'
+import { choose, chosenClass, morph, openCourse, when } from '../shared/core.js'
 import { euro, familyMonth, groupsFor } from '../shared/data.js'
 
 const MOST = 4
@@ -36,7 +36,7 @@ function press(key) {
   if (key === 'c') children = [0]
   else if (key === 'add') { if (children.at(-1) && children.length < MOST) children.push(0) }
   else { children[children.length - 1] = Number(key); choose(Number(key)) }
-  draw()
+  morph(screen, draw)
 }
 keys.addEventListener('click', event => {
   const key = /** @type {HTMLElement} */ (event.target).closest('[data-key]')
