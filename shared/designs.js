@@ -1,11 +1,8 @@
 // @ts-check
-/** The ten designs, in the order they are shown. */
+/** The designs, in the order they are shown. The numbers are the ones they were first shown with. */
 export const DESIGNS = [
-  { dir: '1-spokoyno', name: 'Спокойно' },
-  { dir: '2-poznato', name: 'Познато' },
-  { dir: '3-sedmitsa', name: 'Седмица' },
-  { dir: '4-cherno-na-byalo', name: 'Черно на бяло' },
   { dir: '5-figuri', name: 'Фигури' },
+  { dir: '1-spokoyno', name: 'Спокойно' },
   { dir: '6-kalkulator', name: 'Калкулатор' },
   { dir: '7-syankata', name: 'Сянката' },
   { dir: '8-do-izpita', name: 'До изпита' },

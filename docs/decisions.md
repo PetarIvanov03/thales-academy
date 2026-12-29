@@ -1,0 +1,19 @@
+# Decisions
+
+### 2026-12-29 Light only, white page, pastel blue
+Instead of: light and dark, a colour of its own for every design. Why: the wish of the person who chose. One palette is in
+`shared/base.css`. Pastels are only fields and figures, text and buttons are darker so that they can be read.
+Price: no dark view at night. Look again if: people ask for it.
+
+### 2026-12-29 Only the first screen differs, the rest is one order
+Instead of: every design with its own order. Why: the designs looked scattered, and it is mostly mothers who look for hours,
+prices and terms. The order is in the block `info` of `shared/core.js`.
+Price: the designs are more alike.
+
+### 2026-12-29 Heights move with JavaScript
+Instead of: `interpolate-size`, `@starting-style` and `overlay` in CSS. Why: they are not in every browser yet, so there the
+page jumped. `morph()` and `fold()` in `shared/core.js` use the Web Animations API. Price: about 50 lines to look after.
+
+### 2026-12-29 Designs 2, 3 and 4 are gone
+They were too far from what was wanted. They are in the history before this date. The others keep their old numbers and addresses,
+because links to them were sent.

@@ -1,54 +1,28 @@
-/* The whiteboard from their own room. Marker blue is the accent, red underlines the answer. */
-:root {
-  --surface-0: light-dark(#e6e9ec, #17191c); --surface-1: light-dark(#fbfcfd, #212429); --surface-2: light-dark(#eceff2, #2c3036); --surface-3: light-dark(#d8dde2, #3b4048);
-  --line: light-dark(#d5dadf, #363b42); --line-strong: light-dark(#76808b, #858e99);
-  --text: light-dark(#1a1e23, #f0f2f5); --text-2: light-dark(#49525c, #b8c0ca);
-  --accent: light-dark(#1f49b6, #2f5fd0); --on-accent: #ffffff; --accent-text: light-dark(#1f49b6, #a3bfff); --accent-soft: light-dark(#e1e8fa, #26345a);
-  --red: light-dark(#d02b2b, #ff7d74); --green: light-dark(#16763f, #7fdba2);
-  --font: 'IBM Plex Sans', system-ui, sans-serif; --radius: 12px; --radius-control: 10px; --hand: Caveat, cursive;
-}
-.top, main, footer { max-width: 1160px; margin: auto; }
-.top { display: flex; align-items: center; justify-content: space-between; padding: 10px var(--edge); }
-.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 650; text-decoration: none; }
-.mark { width: 28px; height: 36px; background: var(--text); mask: url('../img/thales-head.webp') center / contain no-repeat; }
-.top nav { display: none; }
-main { display: grid; gap: 16px; padding: 4px var(--edge) 24px; }
-.board { position: relative; display: flex; flex-direction: column; min-height: 560px; padding: 20px 18px 34px; background: light-dark(linear-gradient(160deg, #ffffff, #f3f6f8), #0f1c18); background: linear-gradient(160deg, light-dark(#ffffff, #1b2a26), light-dark(#f1f4f6, #14201d)); border: 8px solid light-dark(#b4bbc3, #545b64); border-radius: 10px; box-shadow: 0 10px 26px rgb(0 0 0 / 0.18), inset 0 0 0 1px rgb(0 0 0 / 0.12); margin-bottom: 14px; }
+/* Дъската: the whiteboard from their own room. One question at a time, the answer is written like a solved problem. */
+:root { --red: #d9705f; --font: 'IBM Plex Sans', system-ui, sans-serif; --radius: 20px; --radius-control: 12px; --hand: Caveat, cursive; }
+.hero { padding-block: 8px 0; }
+.board { position: relative; display: flex; flex-direction: column; min-height: 540px; padding: 20px 18px 34px; background: linear-gradient(160deg, #ffffff, #f3f8fe); border: 8px solid #c5daf2; border-radius: 18px; box-shadow: 0 10px 26px rgb(74 112 160 / 0.14); margin-bottom: 18px; }
 .board h1 { font: 700 clamp(2.375rem, 11vw, 4rem)/0.98 var(--hand); color: var(--accent-text); }
 .write { margin-top: 14px; font: 600 1.625rem/1.2 var(--hand); }
 .write p + p { margin-top: 8px; }
 .write b { font-weight: 700; color: var(--accent-text); }
 .write mark { background: none; color: inherit; border-bottom: 3px solid var(--red); }
-.new { animation: write 480ms var(--slide) both; } .answer { animation-delay: 260ms; }
-@keyframes write { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 -4px -8px 0); } }
 .ask { margin-top: auto; padding-top: 18px; }
 .ask .step { font-size: 0.875rem; color: var(--text-2); }
 .ask h2 { font: 700 2rem/1.1 var(--hand); margin: 2px 0 12px; outline: none; }
 .numbers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .words { display: grid; gap: 8px; }
-.ask [data-value] { min-height: 48px; border: 2px solid var(--line-strong); border-radius: 14px 11px 15px 10px; font: 700 1.625rem/1 var(--hand); padding: 4px 14px; transition: background-color 150ms, transform 120ms; }
+.ask [data-value] { min-height: 48px; border: 2px solid var(--line-strong); border-radius: 14px 11px 15px 10px; font: 700 1.625rem/1 var(--hand); padding: 4px 14px; transition: background-color 250ms, border-color 250ms, transform 160ms; }
 .numbers [data-value] { text-align: center; padding: 4px; }
 .ask [data-value]:active { transform: scale(0.97); background: var(--accent-soft); }
 @media (hover: hover) { .ask [data-value]:hover { background: var(--accent-soft); border-color: var(--accent-text); } }
 .again { min-height: 44px; margin-top: 6px; color: var(--text-2); text-decoration: underline; text-underline-offset: 3px; }
 .act { display: flex; flex-wrap: wrap; gap: 8px 12px; } .act .btn { flex: 1 1 120px; } .act .again { margin: 0; }
-.tray { position: absolute; inset: auto 14% -18px; height: 12px; display: flex; gap: 8px; justify-content: center; background: light-dark(#a4acb5, #474e57); border-radius: 0 0 6px 6px; }
-.tray i { width: 46px; height: 9px; margin-top: -7px; border-radius: 4px; background: var(--accent); } .tray i:nth-child(2) { background: var(--red); } .tray i:nth-child(3) { background: var(--green); }
-.card { background: var(--surface-1); border-radius: var(--radius); padding: 20px; min-width: 0; }
-.card h2 { font-size: 1.3125rem; font-weight: 650; margin-bottom: 12px; }
-.slot { background: var(--surface-2); }
-.room img { width: 100%; border-radius: var(--radius); } .room figcaption { padding-top: 8px; color: var(--text-2); }
-.us { padding: 0; overflow: clip; } .us img { width: 100%; background: #fff; } .us p { padding: 16px 20px 20px; }
-.faq details:last-child { border: 0; }
-footer { padding: 0 var(--edge) 32px; }
-
+.tray { position: absolute; inset: auto 14% -18px; height: 12px; display: flex; gap: 8px; justify-content: center; background: #b1cbe8; border-radius: 0 0 6px 6px; }
+.tray i { width: 46px; height: 9px; margin-top: -7px; border-radius: 4px; background: #7fb0ea; } .tray i:nth-child(2) { background: #f0a89d; } .tray i:nth-child(3) { background: #9fd6b9; }
 @media (min-width: 768px) {
-  main { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
-  .board, #grafik { grid-column: 1 / -1; } .card { padding: 26px; } .us { padding: 0; }
-  .board { padding: 32px 40px 40px; min-height: 480px; margin-bottom: 20px; }
+  .board { padding: 32px 40px 40px; min-height: 480px; margin-bottom: 24px; }
   .write { font-size: 2rem; margin-top: 18px; } .ask h2 { font-size: 2.375rem; }
   .numbers { grid-template-columns: repeat(12, 1fr); } .words { grid-template-columns: repeat(3, 1fr); } .words [data-value] { text-align: center; min-height: 56px; }
   .act .btn { flex: 0 0 200px; }
-  .sched { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .day + .day { margin: 0; }
 }
-@media (min-width: 1024px) { .top nav { display: flex; } .top nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 16px; text-decoration: none; font-weight: 550; } }

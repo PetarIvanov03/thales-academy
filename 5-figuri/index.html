@@ -7,43 +7,37 @@
 <title>Фигури · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef6f0">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1a14">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="../shared/core.js"></script>
+<script type="module" src="app.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a><nav aria-label="Страница"><a href="#grupi">Групи</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
+<header class="top" data-block="top"></header>
 <main>
-  <section class="play">
-    <div class="play-text"><h1>Хайде да решим една&nbsp;заедно</h1><p>Това е задача за твоя клас. Без оценка, с подсказка.</p></div>
-    <div class="card quiz"><div data-block="picker" data-legend="В кой клас си?"></div><div data-block="problem"></div></div>
-    <svg class="friends" viewBox="0 0 360 150" role="img" aria-label="Три фигури: кръг, триъгълник и квадрат">
-      <g class="f f1"><circle cx="62" cy="92" r="46" fill="#f2b632"/><g class="eyes"><circle cx="48" cy="84" r="8"/><circle cx="76" cy="84" r="8"/></g><path class="mouth" d="M50 106q12 10 24 0"/></g>
-      <g class="f f2"><path d="M180 14 246 138H114Z" fill="#2f8f5d" stroke="#2f8f5d" stroke-width="8" stroke-linejoin="round"/><g class="eyes"><circle cx="166" cy="92" r="8"/><circle cx="194" cy="92" r="8"/></g><path class="mouth" d="M168 114q12 10 24 0"/></g>
-      <g class="f f3"><rect x="262" y="56" width="82" height="82" rx="8" fill="#4b8fd8"/><g class="eyes"><circle cx="289" cy="88" r="8"/><circle cx="317" cy="88" r="8"/></g><path class="mouth" d="M291 110q12 10 24 0"/></g>
-      <path class="ground" d="M4 142H356"/>
-    </svg>
+  <section class="hero">
+    <div class="say"><h1>Математика в&nbsp;малка група</h1><p>За 1. – 12. клас, с внимание към всяко дете. Избери класа и виж кога е групата и колко струва.</p></div>
+      <svg class="friends" viewBox="0 0 360 146" role="img" aria-label="Три фигури: кръг, триъгълник и квадрат">
+        <g class="f f1"><circle cx="62" cy="96" r="46" fill="#fbdc8a"/><g class="eyes"><circle cx="48" cy="88" r="5"/><circle cx="76" cy="88" r="5"/></g><path class="mouth" d="M50 108q12 10 24 0"/></g>
+        <g class="f f2"><path d="M180 18 246 138H114Z" fill="#9cc3f2" stroke="#9cc3f2" stroke-width="8" stroke-linejoin="round"/><g class="eyes"><circle cx="166" cy="94" r="5"/><circle cx="194" cy="94" r="5"/></g><path class="mouth" d="M168 114q12 10 24 0"/></g>
+        <g class="f f3"><rect x="262" y="60" width="82" height="82" rx="12" fill="#f7bdb4"/><g class="eyes"><circle cx="289" cy="92" r="5"/><circle cx="317" cy="92" r="5"/></g><path class="mouth" d="M291 112q12 10 24 0"/></g>
+      </svg>
+    <div class="finder">
+      <div class="seg" id="who"><fieldset><legend class="sr">За кого</legend><div>
+        <label><input type="radio" name="who" value="group" checked><span>Намери група</span></label>
+        <label><input type="radio" name="who" value="problem"><span>Реши задача</span></label></div></fieldset></div>
+      <div data-block="picker" data-legend="В кой клас е детето?"></div>
+      <div id="answer"><div id="group" data-block="result"></div><div id="problem" data-block="problem" hidden></div></div>
+    </div>
   </section>
-  <section class="card" data-tone="yellow"><h2>Твоята група</h2><div data-block="result"></div></section>
-  <section class="people">
-    <img src="../img/team.webp" width="458" height="285" alt="Тримата преподаватели в Академия Талес">
-    <div><h2>Учим заедно с тях</h2><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. Най-много шестима на група, за да има време за всеки въпрос.</p></div>
-  </section>
-  <section class="card" id="grupi"><h2>Всички групи</h2><div data-block="schedule"></div></section>
-  <section class="card said"><h2>Как е при нас</h2><div data-block="reviews"></div></section>
-  <section class="card" id="ceni"><h2>За родителите: цени</h2><div data-block="prices"></div></section>
-  <section class="card"><h2>Братя и сестри</h2><div data-block="family"></div></section>
-  <section class="card"><h2>Въпроси</h2><div data-block="faq"></div></section>
-  <section class="card" id="zapis"><h2>Ела при нас</h2><div data-block="form"></div><div data-block="contact"></div></section>
+  <div data-block="info"></div>
 </main>
-<footer><div data-block="theme"></div></footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>
