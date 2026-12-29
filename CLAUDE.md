@@ -27,6 +27,9 @@ The rest is in the `nomos` plugin. Its `rules` skill says which other one is for
 - What changes inside an element goes through `morph()`, a question through `fold()`. Never `innerHTML` alone, it jumps.
 - Only fields and the contacts can be selected and copied. Widths of the page in `%`, never `100vw`: it counts the scrollbar.
 - Files get `?v=` with the number of the release in `pages.yml`. In the repo they stay without it.
+- The policy of the pages (CSP) allows no `style="…"` in HTML. From a script use `el.style`.
+- What the script draws has a kept place in CSS (`:empty`), so that the page does not jump while it opens.
+- A design that keeps its own copy of the class listens with `onClass`: the class can be changed lower on the page too.
 - Light only, white and pastel blue, by choice: `docs/decisions.md`.
 - Each design is a folder with `index.html` and `style.css`, and `app.js` only when it has something of its own.
 - `shared/base.css` is in CSS layers. The CSS of a design is outside them on purpose, so it always wins.
@@ -42,7 +45,8 @@ under one `github.io` address share their storage.
 
 `npm test` and `npm run types`
 
-Look at the pages with a visible scrollbar and with letters at 200% too. Look at movement frame by frame, not only at its end.
+Look at the pages with a visible scrollbar and with letters at 200% too. Open each one for the first time, and with a saved class
+that it does not have (5 in „До изпита“). Look at movement frame by frame, not only at its end.
 
 Main path to try by hand: choose a class, see day, hour and price for a month, open the course, press „Заяви място“.
 

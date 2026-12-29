@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Сянката · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="../shared/data.js">
+<link rel="modulepreload" href="../shared/designs.js">
 <script type="module" src="../shared/core.js"></script>
 <script type="module" src="app.js"></script>
 </head>
@@ -30,7 +32,7 @@
   <section class="hero"><div class="answer"><div data-block="picker"></div><div data-block="result"></div></div></section>
   <div data-block="info"></div>
 </main>
-<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Телефон <a href="tel:+359885855735">088 585 5735</a>. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>

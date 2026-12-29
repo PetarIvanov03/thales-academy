@@ -6,8 +6,12 @@
 
 export const LESSON_CENTS = 2000
 export const LESSONS_A_MONTH = 4
-/** First, second, third and every next child of one family. */
+/** First, second, third and every next child of one family, in %. */
 const DISCOUNT = [0, 10, 15]
+export const DISCOUNT_NOTE = `Второто дете е с ${DISCOUNT[1]}% отстъпка, третото и следващите с ${DISCOUNT[2]}%.`
+
+/** 80 € without cents when they are zero. @param {number} cents */
+export const euro = cents => new Intl.NumberFormat('bg-BG', { style: 'currency', currency: 'EUR', minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100)
 
 export const DAY = { sat: 'Събота', sun: 'Неделя' }
 
@@ -41,7 +45,7 @@ export const INDIVIDUAL = [
 /** The cheapest summer course of 2026, for the whole course. */
 export const SUMMER_CENTS = 12000
 
-/** Dates from the order of the Ministry of Education for 2026/2027, РД09-3339 of 31 August 2026. */
+/** Dates for 2026/2027 as other sites give them, not checked in the order of the ministry. The page says that they are approximate. */
 export const EXAMS = [
   { klass: 4, name: 'НВО по математика, 4. клас', short: 'НВО', date: '2027-06-04' },
   { klass: 7, name: 'НВО по математика, 7. клас', short: 'НВО', date: '2027-06-21' },
@@ -67,8 +71,11 @@ export const FAQ = [
 export const TERMS = [
   ['Плащане', 'месечно, до 15-о число'],
   ['Отсъствие', 'обади се поне 24 часа по-рано'],
+  ['По-късен отказ', 'занятието се плаща'],
   ['Наваксване', 'до 2 пъти месечно, ако има място'],
-  ['Смяна на група', 'когато в другата има място']
+  ['Смяна на група', 'когато в другата има място'],
+  ['Прекратяване', 'до края на месеца, платеното не се връща'],
+  ['Учебна година', '34 седмици']
 ]
 
 export const STEPS = [
@@ -79,16 +86,25 @@ export const STEPS = [
 
 export const FACTS = [
   ['2 – 6 деца', 'в група, за да има време за всяко'],
-  ['80\u00a0€ на месец', 'за 4 занятия по 90 минути'],
+  [`${euro(LESSONS_A_MONTH * LESSON_CENTS)} на месец`, `за ${LESSONS_A_MONTH} занятия по 90 минути`],
   ['Събота и неделя', 'в един и същ час всяка седмица'],
   ['бул. „Витоша“ 104', 'в София, а индивидуално и онлайн']
 ]
 
-/** One small problem per age. `right` is an index in `answers`. */
+/** One small problem for every class. `right` is an index in `answers`. */
 export const PROBLEMS = [
-  { upTo: 4, text: 'Обиколката на правоъгълник е 26 см, а едната му страна е 8 см. Колко е лицето?', answers: ['34 кв. см', '40 кв. см', '104 кв. см', '208 кв. см'], right: 1, hint: 'Две съседни страни правят половината обиколка, 13 см.', why: '13 − 8 = 5, значи лицето е 8 · 5 = 40 кв. см.' },
-  { upTo: 9, text: 'Сборът на три поредни естествени числа е 72. Кое е най-голямото?', answers: ['23', '24', '25', '26'], right: 2, hint: 'Средното число е третина от сбора.', why: '72 : 3 = 24 е средното, значи числата са 23, 24 и 25.' },
-  { upTo: 12, text: 'Колко е sin² 25° + sin² 65°?', answers: ['0', '0,5', '1', '2'], right: 2, hint: 'sin 65° = cos 25°.', why: 'sin² 25° + cos² 25° = 1.' }
+  { klass: 1, text: 'Ани има 8 ябълки и дава 3 на Иво. Колко ѝ остават?', answers: ['4', '5', '6', '11'], right: 1, hint: 'Тръгни от 8 и брой три назад.', why: '8 − 3 = 5.' },
+  { klass: 2, text: 'В автобуса има 45 души. На спирката слизат 27. Колко остават?', answers: ['12', '18', '22', '72'], right: 1, hint: 'Първо извади 20, после още 7.', why: '45 − 20 = 25, а 25 − 7 = 18.' },
+  { klass: 3, text: 'В 4 кутии има по 6 молива. Взимаш 5 молива. Колко остават?', answers: ['15', '19', '24', '29'], right: 1, hint: 'Първо намери колко са били всички.', why: '4 · 6 = 24, а 24 − 5 = 19.' },
+  { klass: 4, text: 'Обиколката на правоъгълник е 26 см, а едната му страна е 8 см. Колко е лицето?', answers: ['34 кв. см', '40 кв. см', '104 кв. см', '208 кв. см'], right: 1, hint: 'Две съседни страни правят половината обиколка, 13 см.', why: '13 − 8 = 5, значи лицето е 8 · 5 = 40 кв. см.' },
+  { klass: 5, text: 'Колко са три четвърти от 60?', answers: ['15', '40', '45', '80'], right: 2, hint: 'Първо намери една четвърт.', why: '60 : 4 = 15, а 3 · 15 = 45.' },
+  { klass: 6, text: 'Колко е (−3)² − 2 · (−4)?', answers: ['−17', '−1', '1', '17'], right: 3, hint: 'Минус по минус дава плюс.', why: '(−3)² = 9, а −2 · (−4) = 8. Общо 17.' },
+  { klass: 7, text: 'Сборът на три поредни естествени числа е 72. Кое е най-голямото?', answers: ['23', '24', '25', '26'], right: 2, hint: 'Средното число е третина от сбора.', why: '72 : 3 = 24 е средното, значи числата са 23, 24 и 25.' },
+  { klass: 8, text: 'Колко е √50 + √18?', answers: ['√68', '8√2', '15√2', '34'], right: 1, hint: '50 = 25 · 2, а 18 = 9 · 2.', why: '5√2 + 3√2 = 8√2.' },
+  { klass: 9, text: 'Катетите на правоъгълен триъгълник са 6 и 8. Колко е височината към хипотенузата?', answers: ['4', '4,8', '5', '7'], right: 1, hint: 'Хипотенузата е 10. Сметни лицето по два начина.', why: '6 · 8 = 10 · h, значи h = 4,8.' },
+  { klass: 10, text: 'Колко е sin² 25° + sin² 65°?', answers: ['0', '0,5', '1', '2'], right: 2, hint: 'sin 65° = cos 25°.', why: 'sin² 25° + cos² 25° = 1.' },
+  { klass: 11, text: 'Колко е log₂ 40 − log₂ 5?', answers: ['2', '3', '8', '35'], right: 1, hint: 'Разликата на логаритми е логаритъм от частното.', why: '40 : 5 = 8, а log₂ 8 = 3.' },
+  { klass: 12, text: 'Хвърляш два зара. Каква е вероятността сборът да е 7?', answers: ['1/12', '1/7', '1/6', '7/36'], right: 2, hint: 'Всички случаи са 36. Преброй тези със сбор 7.', why: '6 от 36 случая дават 7, а 6/36 = 1/6.' }
 ]
 
 export const PHONE = { href: 'tel:+359885855735', text: '088 585 5735' }
@@ -101,8 +117,11 @@ export const groupsFor = klass => GROUPS.filter(group => group.klass === klass)
 /** @param {number} klass */
 export const examFor = klass => EXAMS.find(exam => exam.klass === klass)
 
+/** The class whose exam is shown: 7 when the chosen one has none. @param {number} klass */
+export const examClass = klass => examFor(klass) ? klass : 7
+
 /** @param {number} klass */
-export const problemFor = klass => PROBLEMS.find(problem => klass <= problem.upTo) ?? PROBLEMS[1]
+export const problemFor = klass => PROBLEMS.find(problem => problem.klass === klass) ?? PROBLEMS[6]
 
 /** @param {Pick<Group, 'lessons'>} group */
 export const monthCents = group => group.lessons * LESSONS_A_MONTH * LESSON_CENTS
@@ -126,16 +145,26 @@ export const sofiaDay = now => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Eur
 /** Whole days between two days written as 2026-12-29. @param {string} from @param {string} to */
 export const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000)
 
-/** How many times the weekday comes after `from` and before `to`. @param {string} from @param {string} to @param {'sat' | 'sun'} day */
-export function weekendsBetween(from, to, day) {
-  const wanted = day === 'sat' ? 6 : 0
-  let count = 0
-  for (let t = Date.parse(from) + 86_400_000; t < Date.parse(to); t += 86_400_000) if (new Date(t).getUTCDay() === wanted) count++
-  return count
+/** Days to the exam of a class: 0 on the day itself, below 0 after it, null when there is none. @param {number} klass @param {string} today */
+export function daysToExam(klass, today) {
+  const exam = examFor(klass)
+  return exam ? daysBetween(today, exam.date) : null
 }
 
-/** 80 € without cents when they are zero. @param {number} cents */
-export const euro = cents => new Intl.NumberFormat('bg-BG', { style: 'currency', currency: 'EUR', minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100)
+/**
+ * How many times the weekday comes after `from` and before `to`, by month: [['2027-01', 5], …].
+ * @param {string} from @param {string} to @param {'sat' | 'sun'} day @returns {[string, number][]}
+ */
+export function weekendMonths(from, to, day) {
+  const wanted = day === 'sat' ? 6 : 0
+  /** @type {Map<string, number>} */
+  const months = new Map()
+  for (let t = Date.parse(from) + 86_400_000; t < Date.parse(to); t += 86_400_000) {
+    const date = new Date(t), month = date.toISOString().slice(0, 7)
+    if (date.getUTCDay() === wanted) months.set(month, (months.get(month) ?? 0) + 1)
+  }
+  return [...months]
+}
 
 /** @param {string} day */
 export const longDate = day => new Intl.DateTimeFormat('bg-BG', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(day))
@@ -143,5 +172,8 @@ export const longDate = day => new Intl.DateTimeFormat('bg-BG', { day: 'numeric'
 /** @param {number} n @param {string} one @param {string} many */
 export const plural = (n, one, many) => `${n} ${new Intl.PluralRules('bg').select(n) === 'one' ? one : many}`
 
-/** Bulgarian numbers, with or without +359. @param {string} text */
-export const isPhone = text => /^(\+359|00359|0)\d{8,9}$/.test(text.replace(/[\s()./-]/g, ''))
+/** A Bulgarian number, also written as +359 0… or +359 (0)…, or one from abroad with its code. @param {string} text */
+export function isPhone(text) {
+  const number = text.replace(/[\s()./-]/g, '').replace(/^00/, '+')
+  return number.startsWith('+359') ? /^\+3590?[1-9]\d{7,8}$/.test(number) : /^(\+[1-9]\d{7,14}|0\d{8,9})$/.test(number)
+}

@@ -20,6 +20,8 @@ h1 span { display: block; font-size: 1.375rem; }
 .answer .hits li + li { padding-top: 12px; border-top: 1px solid var(--line); }
 .answer { border: 1px solid var(--line); } .answer h2 { font-size: 1.25rem; } .answer [data-block='result'] { margin-top: 14px; }
 .answer .result-exam { display: none; }
+/* Kept places, until the script has drawn them. */
+#which:empty { min-height: 88px; } #count:empty { min-height: calc(min(38vw, 12rem) * 0.98 + 26px); } #weeks:empty { min-height: 218px; }
 @media (max-width: 359px) { .months b { width: 9px; height: 9px; } }
 @media (min-width: 768px) { .count { padding: 28px; } .answer { padding: 28px; } }
 @media (min-width: 1024px) { .hero { grid-template-columns: 7fr 5fr; gap: 20px; padding-block: 16px 0; } }
