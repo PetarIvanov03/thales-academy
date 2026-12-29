@@ -2,5 +2,5 @@
   "name": "thales-academy",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test", "start": "python3 -m http.server 8080" }
+  "scripts": { "test": "node --test", "types": "npx --yes -p typescript@5.9.3 tsc -p jsconfig.json", "start": "python3 -m http.server 8080" }
 }

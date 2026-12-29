@@ -25,6 +25,8 @@ The rest is in the `nomos` plugin. Its `rules` skill says which other one is for
 - `shared/core.js` fills the elements with `data-block="…"`. Only the first screen of a design is its own. Under it is the block
   `info`, the same parts in the same order everywhere.
 - What changes inside an element goes through `morph()`, a question through `fold()`. Never `innerHTML` alone, it jumps.
+- Only fields and the contacts can be selected and copied. Widths of the page in `%`, never `100vw`: it counts the scrollbar.
+- Files get `?v=` with the number of the release in `pages.yml`. In the repo they stay without it.
 - Light only, white and pastel blue, by choice: `docs/decisions.md`.
 - Each design is a folder with `index.html` and `style.css`, and `app.js` only when it has something of its own.
 - `shared/base.css` is in CSS layers. The CSS of a design is outside them on purpose, so it always wins.
@@ -38,7 +40,9 @@ under one `github.io` address share their storage.
 
 ## Checks
 
-`npm test`
+`npm test` and `npm run types`
+
+Look at the pages with a visible scrollbar and with letters at 200% too. Look at movement frame by frame, not only at its end.
 
 Main path to try by hand: choose a class, see day, hour and price for a month, open the course, press „Заяви място“.
 

@@ -76,6 +76,7 @@ Then open http://localhost:8080. Node 22 or newer runs the tests:
 
 ```bash
 npm test
+npm run types
 ```
 
 ## 🔁 Workflow
