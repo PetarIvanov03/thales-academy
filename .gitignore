@@ -1,0 +1,11 @@
+node_modules/
+.env*
+!.env.example
+*.csv
+*.xlsx
+.claude/*
+!.claude/settings.json
+!.claude/launch.json
+!.claude/hooks/
+!.claude/skills/
+.DS_Store

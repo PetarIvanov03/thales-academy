@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>До изпита · макет за Академия Талес</title>
+<meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f5ec">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e130b">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../shared/theme.js"></script>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="../shared/core.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="top"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a><nav aria-label="Страница"><a href="#grupa">Групи</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
+<main>
+  <section class="count">
+    <div class="seg which" id="which"></div>
+    <h1 id="count" aria-live="polite"></h1>
+    <div id="weeks"></div>
+  </section>
+  <section class="panel now" id="grupa"><h2>Твоята група</h2><div data-block="result"></div></section>
+  <section class="panel"><h2>Как минават седмиците</h2>
+    <ol class="steps"><li><b>Преговор и пропуски</b><span>Първо запълваме това, което липсва.</span></li><li><b>Задачи като на изпита</b><span>В същия формат, с работа върху грешките.</span></li><li><b>Стратегия</b><span>Кое първо, колко време, как се проверява.</span></li></ol></section>
+  <section class="panel wide"><h2>Всички групи</h2><div data-block="schedule"></div></section>
+  <section class="panel us"><img src="../img/team.webp" width="458" height="285" loading="lazy" alt="Тримата преподаватели в Академия Талес"><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. До шестима ученици в група.</p></section>
+  <section class="panel"><h2>Отзиви</h2><div data-block="reviews"></div></section>
+  <section class="panel" id="ceni"><h2>Цени</h2><div data-block="prices"></div></section>
+  <section class="panel"><h2>Повече деца</h2><div data-block="family"></div></section>
+  <section class="panel"><h2>Въпроси</h2><div data-block="faq"></div></section>
+  <section class="panel" id="zapis"><h2>Запис</h2><div data-block="form"></div><div data-block="contact"></div></section>
+</main>
+<footer><div data-block="theme"></div></footer>
+<div data-block="bar"></div>
+</body>
+</html>

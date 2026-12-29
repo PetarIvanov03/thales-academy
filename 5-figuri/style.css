@@ -1,0 +1,61 @@
+/* Playful: starts with a problem for the child, prices for the parent come after. Green, with yellow and blue only in the figures. */
+:root {
+  --surface-0: light-dark(#eaf5ee, #0f1a14); --surface-1: light-dark(#ffffff, #1a2820); --surface-2: light-dark(#e3f0e7, #26382e); --surface-3: light-dark(#cbe3d4, #345041);
+  --line: light-dark(#d2e4d9, #30463a); --line-strong: light-dark(#66806f, #7f9c8a);
+  --text: light-dark(#13251b, #eef8f1); --text-2: light-dark(#435a4c, #b7ccbf);
+  --accent: light-dark(#14764a, #1d8656); --on-accent: #ffffff; --accent-text: light-dark(#0f6a41, #7fdcab); --accent-soft: light-dark(#d5efe0, #1c4632);
+  --font: Manrope, system-ui, sans-serif; --font-head: Unbounded, Manrope, system-ui, sans-serif; --radius: 28px; --radius-control: 18px;
+}
+.top { display: flex; align-items: center; justify-content: space-between; max-width: 1160px; margin: auto; padding: 10px var(--edge); }
+.brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 750; text-decoration: none; }
+.mark { width: 28px; height: 36px; background: var(--accent-text); mask: url('../img/thales-head.webp') center / contain no-repeat; }
+.top nav { display: none; }
+main { display: grid; gap: 16px; max-width: 1160px; margin: auto; padding: 4px var(--edge) 24px; }
+h1 { font-size: clamp(1.75rem, 8vw, 3.250rem); font-weight: 650; line-height: 1.12; }
+h2 { font-size: 1.25rem; font-weight: 600; margin-bottom: 14px; }
+.card { background: var(--surface-1); border-radius: var(--radius); padding: 22px 20px; box-shadow: 0 6px 0 light-dark(rgb(20 80 50 / 0.1), rgb(0 0 0 / 0.3)); min-width: 0; }
+.play { display: grid; }
+.play-text p { margin-top: 10px; color: var(--text-2); }
+.friends { width: min(100%, 420px); margin: 12px auto -3px; order: 1; }
+.quiz { order: 2; } 
+.quiz .picker-row { gap: 6px; }
+.quiz .picker span { min-height: 46px; border-radius: 50%; aspect-ratio: 1; justify-self: center; min-width: 46px; }
+.quiz [data-block='problem'] { margin-top: 20px; }
+.problem-answers button { box-shadow: 0 4px 0 var(--surface-3); }
+.problem-answers button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--surface-3); }
+.eyes circle { fill: #fff; stroke: #13251b; stroke-width: 5; r: 6px; }
+.eyes { transform-box: fill-box; transform-origin: center; }
+.mouth, .ground { fill: none; stroke: #13251b; stroke-width: 4; stroke-linecap: round; }
+.ground { stroke: var(--line-strong); }
+.f { transform-box: fill-box; transform-origin: 50% 100%; }
+/* A right answer: they jump once, one after the other. */
+.play:has(.is-right) .f { animation: jump 520ms cubic-bezier(0.3, 0, 0.3, 1) 1; }
+.play:has(.is-right) .f2 { animation-delay: 90ms; } .play:has(.is-right) .f3 { animation-delay: 180ms; }
+.play:has(.is-wrong):not(:has(.is-right)) .f { rotate: -5deg; transition: rotate 300ms; }
+@keyframes jump { 30% { transform: translateY(0) scale(1.06, 0.9); } 60% { transform: translateY(-26px) scale(0.97, 1.05); } }
+.people { display: grid; gap: 16px; align-items: center; }
+.people h2 { margin-bottom: 8px; }
+.people img { width: 100%; border-radius: var(--radius); background: #fff; }
+.slot { background: var(--surface-2); }
+.result-empty { color: var(--text-2); }
+[data-block='contact'] { margin-top: 20px; border-top: 1px solid var(--line); }
+.faq details:last-child { border: 0; }
+footer { max-width: 1160px; margin: auto; padding: 0 var(--edge) 32px; }
+@media (max-width: 359px) { .quiz .picker-row { grid-template-columns: repeat(4, 1fr); } }
+
+@media (min-width: 768px) {
+  main { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .play, .said, #grupi { grid-column: 1 / -1; }
+  main { align-items: start; }
+  .card { padding: 28px; }
+  #grupi .sched { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } .day + .day { margin: 0; }
+  .reviews { grid-template-columns: repeat(3, 1fr); }
+  .quiz .picker-row { grid-template-columns: repeat(6, 1fr); }
+}
+@media (min-width: 1024px) {
+  .top nav { display: flex; } .top nav a { display: grid; place-items: center; min-height: 44px; padding-inline: 16px; text-decoration: none; font-weight: 600; }
+  .play { grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: end; padding-block: 12px 16px; }
+  .play-text { align-self: center; }
+  .quiz { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .friends { margin: 0; width: 100%; max-width: 480px; }
+}

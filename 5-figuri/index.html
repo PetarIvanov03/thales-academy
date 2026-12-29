@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Фигури · макет за Академия Талес</title>
+<meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef6f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1a14">
+<link rel="icon" href="../img/icon.png">
+<link rel="preload" href="../fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../shared/theme.js"></script>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="../shared/core.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Академия Талес</a><nav aria-label="Страница"><a href="#grupi">Групи</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
+<main>
+  <section class="play">
+    <div class="play-text"><h1>Хайде да решим една&nbsp;заедно</h1><p>Това е задача за твоя клас. Без оценка, с подсказка.</p></div>
+    <div class="card quiz"><div data-block="picker" data-legend="В кой клас си?"></div><div data-block="problem"></div></div>
+    <svg class="friends" viewBox="0 0 360 150" role="img" aria-label="Три фигури: кръг, триъгълник и квадрат">
+      <g class="f f1"><circle cx="62" cy="92" r="46" fill="#f2b632"/><g class="eyes"><circle cx="48" cy="84" r="8"/><circle cx="76" cy="84" r="8"/></g><path class="mouth" d="M50 106q12 10 24 0"/></g>
+      <g class="f f2"><path d="M180 14 246 138H114Z" fill="#2f8f5d" stroke="#2f8f5d" stroke-width="8" stroke-linejoin="round"/><g class="eyes"><circle cx="166" cy="92" r="8"/><circle cx="194" cy="92" r="8"/></g><path class="mouth" d="M168 114q12 10 24 0"/></g>
+      <g class="f f3"><rect x="262" y="56" width="82" height="82" rx="8" fill="#4b8fd8"/><g class="eyes"><circle cx="289" cy="88" r="8"/><circle cx="317" cy="88" r="8"/></g><path class="mouth" d="M291 110q12 10 24 0"/></g>
+      <path class="ground" d="M4 142H356"/>
+    </svg>
+  </section>
+  <section class="card" data-tone="yellow"><h2>Твоята група</h2><div data-block="result"></div></section>
+  <section class="people">
+    <img src="../img/team.webp" width="458" height="285" alt="Тримата преподаватели в Академия Талес">
+    <div><h2>Учим заедно с тях</h2><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка. Най-много шестима на група, за да има време за всеки въпрос.</p></div>
+  </section>
+  <section class="card" id="grupi"><h2>Всички групи</h2><div data-block="schedule"></div></section>
+  <section class="card said"><h2>Как е при нас</h2><div data-block="reviews"></div></section>
+  <section class="card" id="ceni"><h2>За родителите: цени</h2><div data-block="prices"></div></section>
+  <section class="card"><h2>Братя и сестри</h2><div data-block="family"></div></section>
+  <section class="card"><h2>Въпроси</h2><div data-block="faq"></div></section>
+  <section class="card" id="zapis"><h2>Ела при нас</h2><div data-block="form"></div><div data-block="contact"></div></section>
+</main>
+<footer><div data-block="theme"></div></footer>
+<div data-block="bar"></div>
+</body>
+</html>
