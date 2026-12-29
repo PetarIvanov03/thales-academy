@@ -10,7 +10,7 @@
 .ask { margin-top: auto; padding-top: 18px; }
 .ask .step { font-size: 0.875rem; color: var(--text-2); }
 .ask h2 { font: 700 2rem/1.1 var(--hand); margin: 2px 0 12px; outline: none; }
-.numbers { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.numbers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .words { display: grid; gap: 8px; }
 .ask [data-value] { min-height: 48px; border: 2px solid var(--line-strong); border-radius: 14px 11px 15px 10px; font: 700 1.625rem/1 var(--hand); padding: 4px 14px; transition: background-color 250ms, border-color 250ms, transform 160ms; }
 .numbers [data-value] { text-align: center; padding: 4px; }

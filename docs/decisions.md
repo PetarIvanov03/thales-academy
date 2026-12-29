@@ -13,7 +13,13 @@ Price: the designs are more alike.
 ### 2026-12-29 Heights move with JavaScript
 Instead of: `interpolate-size`, `@starting-style` and `overlay` in CSS. Why: they are not in every browser yet, so there the
 page jumped. `morph()` and `fold()` in `shared/core.js` use the Web Animations API. Price: about 50 lines to look after.
+The old text leaves before the new one comes. Both at once were two texts on top of each other.
 
 ### 2026-12-29 Designs 2, 3 and 4 are gone
 They were too far from what was wanted. They are in the history before this date. The others keep their old numbers and addresses,
 because links to them were sent.
+
+### 2026-12-29 The version of the files is added when publishing
+Instead of: `?v=dev` written in the repo. Why: the modules import each other too, and the type check does not understand
+`./data.js?v=dev`. `pages.yml` adds the number to every page and module and stops if one is left without it.
+Price: it is seen only in the published files.

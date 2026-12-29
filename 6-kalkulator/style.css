@@ -17,12 +17,12 @@ h1 { font-size: clamp(1.625rem, 7.400vw, 3rem); font-weight: 700; letter-spacing
 .total { display: flex; align-items: baseline; justify-content: space-between; margin-top: auto; padding-top: 10px; }
 .total output { font-size: 3.250rem; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; color: var(--accent-text); }
 .more { font-size: 0.875rem; color: var(--text-2); }
-.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+.keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .keys > * { min-height: 54px; border-radius: 18px; display: grid; place-items: center; font-weight: 700; font-size: 1.1875rem; text-decoration: none; text-align: center; background: #f4f9fe; box-shadow: 3px 4px 9px var(--shade), -3px -3px 8px var(--shine); transition: box-shadow 250ms, transform 160ms, background-color 250ms, color 250ms; }
 .keys > :active, .keys [data-on] { box-shadow: inset 2px 2px 5px var(--shade), inset -2px -2px 5px var(--shine); transform: scale(0.98); }
 .keys [data-on] { background: #c9dff8; color: #1f4a84; }
 .keys .key-c { background: var(--rose-soft); color: #9a3b30; }
-.keys .key-add { font-size: 0.875rem; white-space: nowrap; background: var(--sun-soft); }
+.keys .key-add { padding-inline: 2px; font-size: min(0.875rem, 4vw); line-height: 1.2; background: var(--sun-soft); }
 .keys .key-go { grid-column: span 2; background: var(--accent); color: var(--on-accent); font-size: 1.0625rem; }
 @media (max-width: 359px) { .keys { gap: 8px; } }
 @media (min-width: 1024px) {

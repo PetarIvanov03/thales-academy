@@ -26,7 +26,7 @@ function draw() {
   const known = children.every(Boolean)
   screen.innerHTML = `<ol>${children.map((klass, i) => `<li><b>${klass ? `${klass}. клас` : `${i + 1}. дете`}</b><span>${line(klass)}</span><em>${klass ? euro(rows[i].cents) : ''}${klass && rows[i].off ? `<small>−${rows[i].off}%</small>` : ''}</em></li>`).join('')}</ol>
     <p class="total"><span>на месец</span><output>${known ? euro(total) : '–'}</output></p>
-    <p class="more">${children.includes(7) ? 'Разширената група за 7. клас е в събота, 09:00 – 12:00, и е 160 €.' : 'Месецът е 4 занятия по 90 минути.'}</p>`
+    <p class="more">${children.includes(7) ? 'Разширената група за 7. клас е в събота, 09:00 – 12:00, и е 160\u00a0€.' : 'Месецът е 4 занятия по 90 минути.'}</p>`
   const last = children.at(-1)
   for (const key of keys.querySelectorAll('[data-key]')) key.toggleAttribute('data-on', /** @type {HTMLElement} */ (key).dataset.key === String(last))
 }

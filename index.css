@@ -10,6 +10,7 @@ h2 { font-size: 1.5rem; font-weight: 750; }
 .who { padding-block: 28px; }
 .who dl { display: grid; gap: 14px; margin-top: 12px; }
 dt { font-weight: 700; }
+dl { overflow-wrap: anywhere; }
 .who dd { color: var(--text-2); }
 .list-title { padding-block: 12px; }
 .item { display: grid; gap: 18px; padding-block: 28px; border-top: 1px solid var(--line); }
@@ -19,7 +20,7 @@ dt { font-weight: 700; }
 .item h3 { font-size: 1.625rem; font-weight: 750; }
 .txt > p { margin-top: 6px; }
 .item dl { display: grid; gap: 4px; margin-top: 12px; font-size: 1rem; }
-.item dl div { display: grid; grid-template-columns: 84px 1fr; gap: 8px; }
+.item dl div { display: grid; grid-template-columns: minmax(0, 84px) minmax(0, 1fr); gap: 8px; }
 .item dd { color: var(--text-2); }
 .txt .src { font-size: 1rem; color: var(--text-2); margin-top: 12px; }
 .item.lead { margin-block: 8px 28px; padding: 20px; border: 0; border-radius: var(--radius); background: #e6f1fd; }
