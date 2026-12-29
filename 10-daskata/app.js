@@ -1,6 +1,6 @@
 // @ts-check
 // One question at a time. The answers are written on the board like a solved problem: given, wanted, solution, answer.
-import { choose, chosenClass, kind, openCourse, when } from '../shared/core.js'
+import { choose, chosenClass, kind, morph, openCourse, when } from '../shared/core.js'
 import { euro, groupsFor, INDIVIDUAL, monthCents } from '../shared/data.js'
 
 const solution = /** @type {HTMLElement} */ (document.getElementById('solution'))
@@ -44,7 +44,7 @@ function draw() {
   const list = klass ? goals(klass) : []
   const facts = [klass && `${klass}.\u00a0клас`, goal && list.find(([id]) => id === goal)?.[1], how && HOW.find(([id]) => id === how)?.[1]].filter(Boolean)
   const done = klass && goal && how ? solve({ klass, goal, how }) : null
-  solution.innerHTML = `<p><b>Дадено:</b> ${facts.length ? facts.join(', ') : '…'}</p><p><b>Търси се:</b> ден, час и цена</p>${done ? `<p class="new"><b>Решение:</b> ${done.why}</p><p class="new answer"><b>Отговор:</b> <mark>${done.answer}</mark></p>` : ''}`
+  solution.innerHTML = `<p><b>Дадено:</b> ${facts.length ? facts.join(', ') : '…'}</p><p><b>Търси се:</b> ден, час и цена</p>${done ? `<p><b>Решение:</b> ${done.why}</p><p><b>Отговор:</b> <mark>${done.answer}</mark></p>` : ''}`
   const again = klass ? '<button type="button" class="again" data-back>Назад</button>' : ''
   const step = !klass ? 1 : !goal ? 2 : 3
   if (done) {
@@ -65,7 +65,7 @@ ask.addEventListener('click', event => {
   } else if (value) {
     if (!given.klass) { given.klass = Number(value); choose(given.klass) } else if (!given.goal) given.goal = value; else given.how = value
   } else return
-  draw()
+  morph(solution, () => morph(ask, draw))
   const next = /** @type {HTMLElement | null} */ (ask.querySelector('h2, .btn'))
   next?.focus({ preventScroll: true })
 })

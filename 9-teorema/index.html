@@ -7,11 +7,9 @@
 <title>Теорема · макет за Академия Талес</title>
 <meta name="description" content="Предложение за дизайн на сайта на Академия Талес, школа по математика в София.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141414">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../img/icon.png">
 <link rel="preload" href="../fonts/source-serif-4-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<script src="../shared/theme.js"></script>
 <link rel="stylesheet" href="../shared/fonts.css">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
@@ -23,12 +21,12 @@
   <symbol id="w-blue" viewBox="0 0 30 24"><path d="M2 22H29L23 6A20 20 0 0 0 2 22" class="blue"/></symbol>
   <symbol id="w-yellow" viewBox="0 0 30 24"><path d="M2 22H29L23 6A20 20 0 0 0 2 22" class="yellow"/></symbol>
 </defs></svg>
-<header class="top"><a class="brand" href="#">Академия Талес</a><nav aria-label="Страница"><a href="#grupi">Групи</a><a href="#ceni">Цени</a><a href="#zapis">Запис</a></nav></header>
+<header class="top" data-block="top"></header>
 <main>
-  <section class="first">
-    <div class="first-text">
+  <section class="hero">
+    <div class="say">
       <h1>Трудното става лесно, когато се&nbsp;вижда</h1>
-      <p>Премести червената точка където искаш. Ъгълът при нея остава <b>90°</b>. Това е теоремата на Талес, а така изглежда и един час при нас.</p>
+      <p>Премести точката където искаш. Ъгълът при нея остава <b>90°</b>. Това е теоремата на Талес, а така изглежда и един час при нас.</p>
     </div>
     <div class="figure"><svg id="circle" viewBox="0 0 400 252" role="img" aria-label="Триъгълник в полуокръжност с прав ъгъл"></svg>
       <label for="turn">Премести точката</label><input id="turn" type="range" min="16" max="164" value="118"></div>
@@ -38,21 +36,10 @@
       <p class="eq" id="eq2"></p>
     </div>
   </section>
-  <section class="step" id="grupi"><span class="mark-fig" aria-hidden="true"><svg viewBox="0 0 90 60"><circle cx="15" cy="15" r="11" class="red"/><circle cx="45" cy="15" r="11" class="yellow"/><circle cx="75" cy="15" r="11" class="blue"/><circle cx="15" cy="45" r="11" class="ink"/><circle cx="45" cy="45" r="11" class="red"/><circle cx="75" cy="45" r="11" class="yellow"/></svg></span>
-    <h2>Нека в групата са най-много шестима</h2><div data-block="picker"></div><div data-block="result"></div></section>
-  <section class="step"><span class="mark-fig" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M0 0H42V40H0Z" class="blue"/><path d="M48 0H90V20H48Z" class="red"/><path d="M48 24H90V60H48Z" class="yellow"/><path d="M0 44H42V60H0Z" class="ink"/></svg></span>
-    <h2>Всяка седмица, в един и същ час</h2><div data-block="schedule"></div></section>
-  <section class="step"><span class="mark-fig" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M0 60L30 4 60 60Z" class="red"/><path d="M32 60L55 18 78 60Z" class="yellow"/><path d="M64 60L77 34 90 60Z" class="blue"/></svg></span>
-    <h2>С трима, които го обясняват</h2><img src="../img/team.webp" width="458" height="285" loading="lazy" alt="Тримата преподаватели в Академия Талес"><p>Студенти по математика и информатика в Софийския университет, с педагогическа подготовка.</p><div data-block="reviews"></div></section>
-  <section class="step" id="ceni"><span class="mark-fig" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M0 0H20V60H0Z" class="yellow"/><path d="M23 0H43V60H23Z" class="yellow"/><path d="M46 0H66V60H46Z" class="yellow"/><path d="M69 0H89V60H69Z" class="yellow"/></svg></span>
-    <h2>Месецът е четири занятия</h2><div data-block="prices"></div><div class="gap" data-block="family"></div></section>
-  <section class="step"><span class="mark-fig" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M0 60H90" class="line"/><path d="M0 60H70V48H0Z" class="blue"/><path d="M78 20H82V60H78Z" class="red"/></svg></span>
-    <h2>До изпита остават</h2><div data-block="exams"></div></section>
-  <section class="step"><span class="mark-fig" aria-hidden="true"></span><h2>Въпроси</h2><div data-block="faq"></div></section>
-  <section class="step" id="zapis"><span class="mark-fig" aria-hidden="true"><svg viewBox="0 0 90 60"><path d="M0 0H60V60H0Z" class="ink"/></svg></span>
-    <h2>Което трябваше да се докаже. Ела&nbsp;да&nbsp;видиш</h2><div data-block="form"></div><div class="gap" data-block="contact"></div></section>
+  <section class="hero"><div class="answer"><div data-block="picker"></div><div data-block="result"></div></div></section>
+  <div data-block="info"></div>
 </main>
-<footer><div data-block="theme"></div></footer>
+<footer class="foot">Академия Талес, бул. „Витоша“&nbsp;104, София. Това е предложение, не официалният сайт.</footer>
 <div data-block="bar"></div>
 </body>
 </html>

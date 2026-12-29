@@ -1,5 +1,5 @@
 // @ts-check
-// Everything the ten designs say about the school. Taken from thalesacademy.bg on 29 December 2026.
+// Everything the designs say about the school. Taken from thalesacademy.bg on 29 December 2026.
 // Money is in whole cents.
 
 /** @typedef {{ id: string, klass: number, name: string, note: string, day: 'sat' | 'sun', from: string, to: string, lessons: number }} Group */
@@ -66,10 +66,22 @@ export const FAQ = [
 
 export const TERMS = [
   ['Плащане', 'месечно, до 15-о число'],
-  ['Един месец', '4 занятия'],
-  ['Отмяна', 'до 24 часа преди занятието'],
-  ['Второ дете', '10% отстъпка'],
-  ['Трето и следващо', '15% отстъпка']
+  ['Отсъствие', 'обади се поне 24 часа по-рано'],
+  ['Наваксване', 'до 2 пъти месечно, ако има място'],
+  ['Смяна на група', 'когато в другата има място']
+]
+
+export const STEPS = [
+  ['Оставяш телефон', 'Клас, име и телефон. Нищо повече.'],
+  ['Чуваме се', 'Насочваме те според класа, нивото и целта. Безплатно е.'],
+  ['Плащаш първия месец', 'От този момент мястото е запазено.']
+]
+
+export const FACTS = [
+  ['2 – 6 деца', 'в група, за да има време за всяко'],
+  ['80 € на месец', 'за 4 занятия по 90 минути'],
+  ['Събота и неделя', 'в един и същ час всяка седмица'],
+  ['бул. „Витоша“ 104', 'в София, а индивидуално и онлайн']
 ]
 
 /** One small problem per age. `right` is an index in `answers`. */
