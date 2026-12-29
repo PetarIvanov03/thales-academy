@@ -24,6 +24,8 @@ h1 { font-size: clamp(1.625rem, 7.400vw, 3rem); font-weight: 700; letter-spacing
 .keys .key-c { background: var(--rose-soft); color: #9a3b30; }
 .keys .key-add { padding-inline: 2px; font-size: min(0.875rem, 4vw); line-height: 1.2; background: var(--sun-soft); }
 .keys .key-go { grid-column: span 2; background: var(--accent); color: var(--on-accent); font-size: 1.0625rem; }
+/* Kept places, until the script has drawn them. */
+.keys:empty { min-height: 252px; }
 @media (max-width: 359px) { .keys { gap: 8px; } }
 @media (min-width: 1024px) {
   .hero { grid-template-columns: 1fr 460px; gap: 72px; align-items: center; padding-block: 24px 16px; }

@@ -26,6 +26,7 @@ h1 { font-size: clamp(2rem, 9.200vw, 3.500rem); font-weight: 500; letter-spacing
 .answer { background: #e6f1fd; } .answer .picker span { background: #fff; } .answer .picker input:checked + span { background: var(--accent); }
 .answer .hits li + li { border-color: var(--surface-3); } .answer .btn-quiet { background: #fff; }
 .btn, .btn-quiet, label, input, select, button { font-size: 1rem; }
+@media (max-width: 767px) { .hero:first-child .say { min-height: 230px; } } /* the title takes one line more when its font comes */
 @media (min-width: 768px) { .answer { padding: 28px; } }
 @media (min-width: 1024px) {
   .hero:first-child { grid-template-columns: 5fr 6fr; gap: 20px 64px; align-items: center; padding-block: 24px 24px; }

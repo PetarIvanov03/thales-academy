@@ -34,7 +34,7 @@ HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; GitHub Pages
 
 | Design | Idea | Best for |
 | :-- | :-- | :-- |
-| **[Фигури](5-figuri/)**, the leading one | One card for two: the parent finds a group, the child solves a problem | Mother and child together |
+| **[Фигури](5-figuri/)**, the leading one | One card for two: the parent finds a group, the child solves a problem for its class | Mother and child together |
 | [Спокойно](1-spokoyno/) | Class in, day, hour and price out | A parent with one minute |
 | [Калкулатор](6-kalkulator/) | Press the class, add a child, read the month | More than one child |
 | [Сянката](7-syankata/) | Thales, the pyramid and its shadow | Who asks "why Thales" |
@@ -60,7 +60,7 @@ HTML &nbsp;·&nbsp; CSS &nbsp;·&nbsp; JavaScript &nbsp;·&nbsp; GitHub Pages
 <summary><b>Design decisions</b></summary>
 <br />
 
-- **One source of facts.** Every hour, price and date is in `shared/data.js`, so the designs cannot disagree.
+- **One source of facts.** Every hour, price and date is in `shared/data.js`, so the designs cannot disagree. A test stops a price written anywhere else.
 - **Fonts from the same address,** not from a third party. It costs some space in the repo.
 - **The form is a mock.** A real one needs somebody to receive it and a text about personal data.
 
@@ -107,8 +107,10 @@ test/        tests of the facts and the calculations
 ## ⚠️ Known limits
 
 1. The forms send nothing.
-2. The facts were copied from the school's site on 29 December 2026. The exam dates have to be confirmed by the school.
-3. The name, logo and photos belong to Thales Academy. The fonts have their own licences in `fonts/`.
+2. The facts were copied from the school's site on 29 December 2026. The exam dates are approximate, and the page says so.
+   After June 2027 new ones have to be written in `shared/data.js`.
+3. The problems in `PROBLEMS` were written for the mock. A teacher has to read them before a real site.
+4. The name, logo and photos belong to Thales Academy. The fonts have their own licences in `fonts/`.
 
 <br />
 

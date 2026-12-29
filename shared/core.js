@@ -27,13 +27,26 @@ const listeners = []
 export const chosenClass = () => chosen
 /** Calls back now and on every change. @param {(klass: number) => void} listener */
 export function onClass(listener) { listeners.push(listener); listener(chosen) }
-/** @param {number} klass */
+/** 0 forgets the choice. @param {number} klass */
 export function choose(klass) {
   if (klass === chosen) return
   chosen = klass
-  store.set('klass', String(klass))
+  store.set('klass', klass ? String(klass) : null)
   for (const listener of listeners) listener(klass)
 }
+
+/** The classes of all children, when a page asks about more than one. @type {number[]} */
+let family = []
+/** @type {(() => void)[]} */
+const familyListeners = []
+/** @param {number[]} classes */
+export function setFamily(classes) {
+  family = classes
+  for (const listener of familyListeners) listener()
+}
+const listed = new Intl.ListFormat('bg')
+/** „7. и 4. клас“, or nothing for one child. */
+const familyText = () => family.length > 1 ? `${listed.format(family.map(klass => klass + '.'))} клас` : ''
 
 // ---------- movement ----------
 
@@ -92,31 +105,27 @@ function fold(el, open) {
 export const when = group => `${DAY[group.day]}, ${group.from} – ${group.to}`
 /** @param {data.Group} group */
 export const kind = group => group.name.split(', ')[1] ?? 'група'
-/** @param {number} klass */
-export function countdown(klass) {
-  const exam = data.examFor(klass)
-  if (!exam) return null
-  const days = data.daysBetween(today, exam.date)
-  return days > 0 ? { ...exam, days, lessons: data.weekendsBetween(today, exam.date, groupDay(klass)) } : null
+/** „174 дни до НВО на 21 юни“, nothing when there is no exam or it is over. @param {number} klass */
+function examLine(klass) {
+  const exam = data.examFor(klass), days = data.daysToExam(klass, today)
+  if (!exam || days === null || days < 0) return ''
+  return `<p class="result-exam">${days ? `${plural(days, 'ден', 'дни')} до ${exam.short} на ${data.longDate(exam.date)}` : `${exam.short} е днес. Успех!`}</p>`
 }
-/** @param {number} klass */
-const groupDay = klass => data.groupsFor(klass)[0]?.day ?? 'sat'
 
 /** @param {number} klass */
 function resultHtml(klass) {
   if (!klass) return `<p class="result-empty">Избери клас и ще видиш деня, часа и цената.</p>`
   const groups = data.groupsFor(klass)
-  const exam = countdown(klass)
-  const days = exam ? `<p class="result-exam">${plural(exam.days, 'ден', 'дни')} до ${exam.short} на ${data.longDate(exam.date)}</p>` : ''
   if (!groups.length) {
-    return `<p class="result-lead"><b>За ${klass}. клас още няма група.</b> Сформираме я при поне двама ученици. Индивидуален урок има и сега, от 25\u00a0€.</p>${days}
-      <p class="result-act"><a class="btn" href="#zapis">Заяви интерес за ${klass}. клас</a></p>`
+    const from = Math.min(...data.INDIVIDUAL.map(item => item.cents))
+    return `<p class="result-lead"><b>За ${klass}. клас още няма група.</b> Сформираме я при поне двама ученици. Индивидуален урок има и сега, от ${euro(from)}.</p>${examLine(klass)}
+      <p class="result-act"><a class="btn" href="#zapis" data-want="${klass}">Заяви интерес за ${klass}. клас</a></p>`
   }
   return `<ul class="hits">${groups.map(group => `<li>
       <span class="hit-when">${when(group)}</span>
       <span class="hit-kind">${esc(groups.length > 1 ? kind(group) : group.note)}</span>
-      <span class="hit-price"><b>${euro(data.monthCents(group))}</b> на месец</span></li>`).join('')}</ul>${days}
-    <p class="result-act"><a class="btn" href="#zapis">Заяви място за ${klass}. клас</a>
+      <span class="hit-price"><b>${euro(data.monthCents(group))}</b> на месец</span></li>`).join('')}</ul>${examLine(klass)}
+    <p class="result-act"><a class="btn" href="#zapis" data-want="${klass}">Заяви място за ${klass}. клас</a>
       <button class="btn-quiet" type="button" data-course="${klass}">Какво включва</button></p>`
 }
 
@@ -134,38 +143,45 @@ const blocks = {
     el.addEventListener('change', event => choose(Number(/** @type {HTMLInputElement} */ (event.target).value)))
     onClass(klass => { for (const input of el.querySelectorAll('input')) input.checked = Number(input.value) === klass })
   },
+  /** With data-for="exam" it follows the exam on the screen, which is of 7th class when the chosen one has none. */
   result(el) {
     el.setAttribute('aria-live', 'polite')
-    onClass(klass => morph(el, () => { el.innerHTML = resultHtml(klass) }))
+    let last = -1
+    onClass(klass => {
+      const shown = el.dataset.for === 'exam' ? data.examClass(klass) : klass
+      if (shown === last) return
+      last = shown
+      morph(el, () => { el.innerHTML = resultHtml(shown) })
+    })
   },
   schedule(el) {
-    /** @param {string} time */
-    const minutes = time => Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) - 540
     el.classList.add('sched')
     el.innerHTML = /** @type {const} */ (['sat', 'sun']).map(day => `<section class="day" aria-label="${DAY[day]}"><h3>${DAY[day]}</h3><ol>${GROUPS.filter(g => g.day === day).map(g =>
-      `<li style="--from:${minutes(g.from)};--len:${g.lessons * 90}"><button type="button" class="slot" data-klass="${g.klass}" data-course="${g.klass}">
+      `<li><button type="button" class="slot" data-klass="${g.klass}" data-course="${g.klass}">
         <span class="slot-time">${g.from} – ${g.to}</span><span class="slot-name">${esc(g.name)}</span><span class="slot-price">${euro(data.monthCents(g))}<span> на месец</span></span></button></li>`).join('')}</ol></section>`).join('')
     onClass(klass => { for (const slot of el.querySelectorAll('.slot')) slot.classList.toggle('is-mine', Number(/** @type {HTMLElement} */ (slot).dataset.klass) === klass) })
   },
   family(el) {
     el.innerHTML = `<fieldset class="seg"><legend>Колко деца записваш?</legend><div>${[1, 2, 3].map(n =>
-      `<label><input type="radio" name="children" value="${n}"${n === 1 ? ' checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset><div class="sum" aria-live="polite"></div><p class="form-note">Второто дете е с 10% отстъпка, третото и следващите с 15%.</p>`
+      `<label><input type="radio" name="children" value="${n}"${n === 1 ? ' checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset><div class="sum" aria-live="polite"></div><p class="form-note">${data.DISCOUNT_NOTE}</p>`
     const sum = /** @type {HTMLElement} */ (el.querySelector('.sum'))
     /** @param {number} n */
     const draw = n => {
       const { rows, total } = data.familyMonth(n)
       const names = ['Първо дете', 'Второ дете', 'Трето дете']
       sum.innerHTML = `<table><caption class="sr">Месечна такса</caption><tbody>${rows.map((row, i) =>
-        `<tr><th scope="row">${names[i]}</th><td>${row.off ? `−${row.off}%` : '4 × 20\u00a0€'}</td><td>${euro(row.cents)}</td></tr>`).join('')}</tbody>
+        `<tr><th scope="row">${names[i]}</th><td>${row.off ? `−${row.off}%` : `${data.LESSONS_A_MONTH} × ${euro(data.LESSON_CENTS)}`}</td><td>${euro(row.cents)}</td></tr>`).join('')}</tbody>
         <tfoot><tr><th scope="row" colspan="2">Общо на месец</th><td>${euro(total)}</td></tr></tfoot></table>`
     }
     el.addEventListener('change', event => morph(sum, () => draw(Number(/** @type {HTMLInputElement} */ (event.target).value))))
     draw(1)
   },
   prices(el) {
+    /** @param {number} lessons */
+    const month = lessons => `${euro(data.monthCents({ lessons }))} на месец`
     const rows = [
-      ['Група, 90 мин.', '2 – 6 ученици', euro(data.LESSON_CENTS), `${euro(8000)} на месец`],
-      ['7. клас, разширена, 3 часа', '2 – 6 ученици', euro(2 * data.LESSON_CENTS), `${euro(16000)} на месец`],
+      ['Група, 90 мин.', '2 – 6 ученици', euro(data.LESSON_CENTS), month(1)],
+      ['7. клас, разширена, 3 часа', '2 – 6 ученици', euro(2 * data.LESSON_CENTS), month(2)],
       ...data.INDIVIDUAL.map(item => [item.name, '1 ученик, 90 мин.', euro(item.cents), 'на урок']),
       ['Летен курс', 'по цените от 2026', `от ${euro(data.SUMMER_CENTS)}`, 'за целия курс']
     ]
@@ -174,9 +190,9 @@ const blocks = {
   },
   exams(el) {
     el.innerHTML = `<ul class="exams">${data.EXAMS.map(exam => {
-      const left = countdown(exam.klass)
-      return `<li data-klass="${exam.klass}"><span class="e-name">${exam.name}</span><span class="e-date">${data.longDate(exam.date)}</span><b class="e-left">${left ? plural(left.days, 'ден', 'дни') : 'мина'}</b></li>`
-    }).join('')}</ul>`
+      const days = data.daysToExam(exam.klass, today) ?? -1
+      return `<li data-klass="${exam.klass}"><span class="e-name">${exam.name}</span><span class="e-date">${data.longDate(exam.date)}</span><b class="e-left">${days > 0 ? plural(days, 'ден', 'дни') : days ? 'мина' : 'днес'}</b></li>`
+    }).join('')}</ul><p class="form-note">${data.EXAMS.every(exam => (data.daysToExam(exam.klass, today) ?? -1) < 0) ? 'Новите дати излизат наесен.' : 'Датите са ориентировъчни. Точните са в заповедта на министерството.'}</p>`
     onClass(klass => { for (const row of el.querySelectorAll('li')) row.classList.toggle('is-mine', Number(row.dataset.klass) === klass) })
   },
   reviews(el) {
@@ -198,7 +214,7 @@ const blocks = {
     /** @type {data.PROBLEMS[number] | undefined} */
     let shown
     onClass(klass => {
-      const p = data.problemFor(klass || 7)
+      const p = data.problemFor(klass)
       if (p === shown) return
       shown = p
       morph(el, () => {
@@ -225,18 +241,32 @@ const blocks = {
   },
   form(el) {
     el.innerHTML = `<form class="form" novalidate>
-      <div class="field"><label for="f-klass">Клас</label><select id="f-klass" name="klass"><option value="">Избери клас</option>${CLASSES.map(k => `<option value="${k}">${k}. клас</option>`).join('')}</select></div>
+      <div class="field"><label for="f-klass">Клас</label><select id="f-klass" name="klass" required><option value="">Избери клас</option>${CLASSES.map(k => `<option value="${k}">${k}. клас</option>`).join('')}<option value="?">Не знам</option></select><div class="err"><p id="e-klass"></p></div></div>
+      <p class="form-family" aria-live="polite" hidden></p>
       <div class="field"><label for="f-name">Твоето име</label><input id="f-name" name="name" autocomplete="name" required maxlength="80" enterkeyhint="next"><div class="err"><p id="e-name"></p></div></div>
-      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="088 123 4567" enterkeyhint="send"><div class="err"><p id="e-phone"></p></div></div>
+      <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required maxlength="24" placeholder="088 123 4567" enterkeyhint="send"><div class="err"><p id="e-phone"></p></div></div>
       <button class="btn" type="submit">Искам да ми се обадите</button>
       <p class="form-note">Консултацията е безплатна. Мястото се пази чак след първата такса.</p></form><div class="form-done" role="status" tabindex="-1"></div>`
     const form = /** @type {HTMLFormElement} */ (el.querySelector('form'))
     const done = /** @type {HTMLElement} */ (el.querySelector('.form-done'))
-    const select = form.querySelector('select')
-    onClass(klass => { if (select && klass) select.value = String(klass) })
-    select?.addEventListener('change', () => { if (select.value) choose(Number(select.value)) })
+    const select = /** @type {HTMLSelectElement} */ (form.querySelector('select'))
+    const several = /** @type {HTMLElement} */ (form.querySelector('.form-family'))
+    onClass(klass => { select.value = klass ? String(klass) : ''; if (klass) error('klass', '') })
+    select.addEventListener('change', () => {
+      const { value } = select
+      choose(Number(value) || 0)
+      select.value = value // „Не знам“ is no class, but it stays chosen
+    })
+    // With more children the line with all their classes stands in place of the one class.
+    familyListeners.push(() => {
+      const text = familyText()
+      const field = /** @type {HTMLElement} */ (select.closest('.field'))
+      field.hidden = Boolean(text)
+      several.hidden = !text
+      if (text) several.innerHTML = `За децата в <b>${text}</b>`
+    })
     /** @param {string} name @param {string} message */
-    const error = (name, message) => {
+    function error(name, message) {
       const input = /** @type {HTMLInputElement} */ (form.elements.namedItem(name))
       const place = /** @type {HTMLElement} */ (form.querySelector('#e-' + name))
       if (message) place.textContent = message // stays while it folds away
@@ -245,18 +275,20 @@ const blocks = {
       return message ? input : null
     }
     const check = {
+      klass: () => error('klass', select.value || familyText() ? '' : 'Избери клас или „Не знам“.'),
       name: () => error('name', String(new FormData(form).get('name')).trim() ? '' : 'Напиши как да се обърнем към теб.'),
       phone: () => error('phone', data.isPhone(String(new FormData(form).get('phone'))) ? '' : 'Напиши телефон, например 088 123 4567.')
     }
     form.addEventListener('input', event => { const { name } = /** @type {HTMLInputElement} */ (event.target); if (name in check) error(name, '') })
     form.addEventListener('submit', event => {
       event.preventDefault()
-      const wrong = [check.name(), check.phone()].find(Boolean)
+      const wrong = [check.klass(), check.name(), check.phone()].find(Boolean)
       if (wrong) return wrong.focus()
       const phone = String(new FormData(form).get('phone')).trim()
+      const about = familyText() || (Number(select.value) ? `${select.value}. клас` : '')
       morph(el, () => {
         form.hidden = true
-        done.innerHTML = `<p><b>Това е макет и нищо не е изпратено.</b></p><p>В истинския сайт тук ще пише: „Получихме го. Ще ти се обадим на ${esc(phone)}.“</p>`
+        done.innerHTML = `<p><b>Това е макет и нищо не е изпратено.</b></p><p>В истинския сайт тук ще пише: „Получихме го. Ще ти се обадим на ${esc(phone)}${about && ` за ${about}`}.“</p>`
       })
       done.focus()
     })
@@ -282,7 +314,7 @@ const blocks = {
     const card = (title, name) => `<div class="card"><h3>${title}</h3><div data-block="${name}"></div></div>`
     el.innerHTML = `<div data-block="facts"></div><nav class="jump" aria-label="Раздели">${links}</nav>` +
       part('grupi', 'Групи и часове', 'Всяка седмица, в един и същ ден и час. Докосни група, за да видиш какво включва.', '<div data-block="schedule"></div>') +
-      part('ceni', 'Цени', 'Един месец е 4 занятия по 90 минути.', `<div class="pair">${card('Колко струва', 'prices')}${card('Сметни за твоите деца', 'family')}</div>`) +
+      part('ceni', 'Цени', `Един месец е ${data.LESSONS_A_MONTH} занятия по 90 минути.`, `<div class="pair">${card('Колко струва', 'prices')}${card('Сметни за твоите деца', 'family')}</div>`) +
       part('usloviya', 'За родителите', 'Записване, отсъствия и дати на едно място.', `<div class="trio">${card('Как се записваш', 'steps')}${card('Плащане и отсъствия', 'terms')}${card('Дати на изпитите', 'exams')}</div>`) +
       part('hora', 'Кой преподава', 'Студенти по математика и информатика в Софийския университет, с педагогическа подготовка.',
         `<div class="pair"><img src="../img/team.webp" width="458" height="285" loading="lazy" alt="Тримата преподаватели в Академия Талес"><div class="card"><h3>Във всяко занятие</h3><ul class="ticks">${data.INSIDE.map(x => `<li>${x}</li>`).join('')}</ul></div></div><h3 class="over">Какво казват родители и ученици</h3><div data-block="reviews"></div>`) +
@@ -348,6 +380,8 @@ sheet.addEventListener('click', event => {
 })
 addEventListener('popstate', () => { if (sheet.open) hideSheet() })
 document.addEventListener('click', event => {
+  const want = /** @type {HTMLElement} */ (event.target).closest?.('[data-want]')
+  if (want instanceof HTMLElement) choose(Number(want.dataset.want)) // the form is for the class written on the button
   const button = /** @type {HTMLElement} */ (event.target).closest?.('[data-course]')
   if (!(button instanceof HTMLElement)) return
   const klass = Number(button.dataset.course)
