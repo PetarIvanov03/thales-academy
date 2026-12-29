@@ -23,3 +23,14 @@ because links to them were sent.
 Instead of: `?v=dev` written in the repo. Why: the modules import each other too, and the type check does not understand
 `./data.js?v=dev`. `pages.yml` adds the number to every page and module and stops if one is left without it.
 Price: it is seen only in the published files.
+
+### 2026-12-29 Exam dates are approximate, and the page says so
+Instead of: waiting for the school to confirm them. Why: these are designs to choose from, the user decided that the exact day does not
+matter here. Price: the real site needs the dates from the order of the ministry.
+
+### 2026-12-29 Places are kept in CSS while the script loads
+Instead of: writing the top of the page in every `index.html`, or hiding the page until the script is ready. Why: the blocks stay
+in one place, and the title is seen at once. Price: some heights are written by hand. When a block grows, measure the jump again.
+
+### 2026-12-29 No tests in a browser yet
+Every mistake on the screen so far was found by eye. Tests in a browser need a package, so they wait for the user's yes.

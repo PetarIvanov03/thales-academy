@@ -61,6 +61,13 @@
 }
 
 @layer blocks {
+  /* The strip, the head and the blocks are made by the script. Their places are kept until then, so that nothing jumps. */
+  body:has(> .top):not(:has(> .strip)) { padding-top: 44px; }
+  .top { min-height: 60px; }
+  [data-block='info']:empty { min-height: 100vh; }
+  [data-block='picker']:empty { min-height: 140px; }
+  @media (scripting: none) { [data-block]:empty { min-height: 0; } }
+
   .strip {
     display: flex; align-items: center; gap: 4px; min-height: 44px; padding-inline: 8px; font: 500 0.8125rem/1.2 system-ui, sans-serif;
     background: var(--surface-2); color: var(--text);
@@ -167,6 +174,8 @@
   .err p:not(:empty) { padding-top: 0; }
   .field:has([aria-invalid]) .err { grid-template-rows: 1fr; visibility: visible; margin-top: 0; }
   .form-done:empty { display: none; }
+  .form-family { padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-control); }
+  .exams + .form-note { margin-top: 12px; }
   .form-note { color: var(--text-2); font-size: 0.9375rem; }
   .form-done { display: grid; gap: 8px; }
 
@@ -233,6 +242,7 @@
     .terms > div { display: block; } .terms dd { text-align: left; }
     .sum tr { display: grid; grid-template-columns: 1fr 1fr; } .sum tr > * { padding-inline: 0; } .sum tr > th { grid-column: 1 / -1; border: 0; padding-bottom: 0; }
   }
+  .foot a { display: inline-block; padding-block: 12px; font-weight: 600; color: var(--accent-text); white-space: nowrap; }
   .foot { margin-top: 48px; padding-block: 20px 28px; color: var(--text-2); font-size: 0.9375rem; }
 
   @media (min-width: 768px) {
@@ -265,4 +275,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+
+/* High contrast in Windows takes away the backgrounds, and what is chosen was only a background. */
+@media (forced-colors: active) {
+  .btn, .btn-quiet, .slot, .picker span, .seg label span, .problem-answers button, .card, .day { border: 1px solid ButtonBorder; }
+  .picker input:checked + span, .seg input:checked + span, .slot.is-mine, .problem-answers .is-right, nav a[aria-current], [data-key][data-on] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .slot.is-mine * { color: HighlightText; }
+  .months b, .mark { forced-color-adjust: none; background: CanvasText; }
 }

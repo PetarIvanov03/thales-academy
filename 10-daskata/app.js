@@ -1,6 +1,6 @@
 // @ts-check
 // One question at a time. The answers are written on the board like a solved problem: given, wanted, solution, answer.
-import { choose, chosenClass, kind, morph, openCourse, when } from '../shared/core.js'
+import { choose, chosenClass, kind, morph, onClass, openCourse, when } from '../shared/core.js'
 import { euro, groupsFor, INDIVIDUAL, monthCents } from '../shared/data.js'
 
 const solution = /** @type {HTMLElement} */ (document.getElementById('solution'))
@@ -61,12 +61,18 @@ ask.addEventListener('click', event => {
   const value = target.closest('[data-value]')?.getAttribute('data-value')
   if (target.closest('[data-more]')) return openCourse(given.klass ?? 7)
   if (target.closest('[data-back]')) {
-    if (given.how) delete given.how; else if (given.goal) delete given.goal; else given = {}
+    if (given.how) delete given.how; else if (given.goal) delete given.goal; else { given = {}; choose(0) }
   } else if (value) {
     if (!given.klass) { given.klass = Number(value); choose(given.klass) } else if (!given.goal) given.goal = value; else given.how = value
   } else return
   morph(solution, () => morph(ask, draw))
   const next = /** @type {HTMLElement | null} */ (ask.querySelector('h2, .btn'))
   next?.focus({ preventScroll: true })
+})
+// The class can be changed lower on the page too, in the hours or in the form. Then the questions go on from there.
+onClass(klass => {
+  if (klass === (given.klass ?? 0)) return
+  given = klass ? { klass } : {}
+  morph(solution, () => morph(ask, draw))
 })
 draw()
